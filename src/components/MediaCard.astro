@@ -7,7 +7,7 @@ import { fmtDate } from '../data';
 
 interface Props {
   lang: Lang;
-  item: { id: string; data: { date: string; title: string; outlet: string; url: string; kind: string; lang: string; summary?: string; image?: string } };
+  item: { id: string; data: { date: string; title: string; outlet: string; url: string; kind: string; lang: string; summary?: string; hook?: string; image?: string } };
 }
 const { lang, item } = Astro.props;
 const m = item.data;
@@ -28,6 +28,7 @@ const color = palette[h % palette.length];
   <span class="press__body">
     <span class="press__top"><i></i>{kindLabel}<span dir="ltr">{fmtDate(m.date)}</span></span>
     <span class="press__outlet" dir="auto">{outlet}</span>
+    {m.hook && <span class="press__hook" dir={m.lang === 'he' ? 'rtl' : 'ltr'} lang={m.lang}>{m.hook}</span>}
     <h3 class="press__title" dir={m.lang === 'he' ? 'rtl' : 'ltr'} lang={m.lang}>{m.title}</h3>
     {m.summary && <p class="press__sum" dir="auto">{m.summary}</p>}
     <span class="press__go">{s.open} <span aria-hidden="true">↗</span></span>

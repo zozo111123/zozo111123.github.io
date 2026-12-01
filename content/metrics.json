@@ -1,25 +1,222 @@
 {
   "asOf": "2026-11-17",
-  "note": "From the owner's own metrics sheet (Elyoseph_Research_Metrics.pdf, data as of 17-18 Nov 2026). Update all numbers together, with the date.",
-  "scholar": { "citations": 2655, "h": 23, "i10": 40, "url": "https://scholar.google.com/citations?user=283GF4oAAAAJ" },
+  "note": "From the owner's own metrics sheet and research portfolio (Elyoseph_Research_Metrics.pdf, Elyoseph_Research_Portfolio.pdf, data as of 17-18 Nov 2026). Update all numbers together, with the date.",
+  "scholar": {
+    "citations": 2655,
+    "h": 23,
+    "i10": 40,
+    "url": "https://scholar.google.com/citations?user=283GF4oAAAAJ"
+  },
   "articles": 93,
-  "q1": { "count": 52, "ranked": 79, "percent": 66 },
+  "q1": {
+    "count": 52,
+    "ranked": 79,
+    "percent": 66
+  },
   "jif20": 5,
-  "citationsByYear": [[2021, 8], [2022, 25], [2023, 76], [2024, 522], [2025, 936], [2026, 1036]],
+  "citationsByYear": [
+    [
+      2021,
+      8
+    ],
+    [
+      2022,
+      25
+    ],
+    [
+      2023,
+      76
+    ],
+    [
+      2024,
+      522
+    ],
+    [
+      2025,
+      936
+    ],
+    [
+      2026,
+      1036
+    ]
+  ],
   "scholarGps": [
-    { "he": "סיכון אובדני", "en": "Suicide risk", "rank": 7, "of": 4937, "top": 0.13 },
-    { "he": "ChatGPT", "en": "ChatGPT", "rank": 27, "of": 15141, "top": 0.18 },
-    { "he": "פסיכולוגיה", "en": "Psychology", "rank": 455, "of": 164466, "top": 0.28 },
-    { "he": "מדעי החברה", "en": "Social sciences", "rank": 2409, "of": 723689, "top": 0.33 },
-    { "he": "כל התחומים", "en": "All fields", "rank": 33100, "of": 9375746, "top": 0.35 },
-    { "he": "בינה מלאכותית יוצרת", "en": "Generative AI", "rank": 68, "of": 12883, "top": 0.52 },
-    { "he": "אובדנות", "en": "Suicide", "rank": 312, "of": 41657, "top": 0.75 }
+    {
+      "he": "סיכון אובדני",
+      "en": "Suicide risk",
+      "rank": 7,
+      "of": 4937,
+      "top": 0.13
+    },
+    {
+      "he": "ChatGPT",
+      "en": "ChatGPT",
+      "rank": 27,
+      "of": 15141,
+      "top": 0.18
+    },
+    {
+      "he": "פסיכולוגיה",
+      "en": "Psychology",
+      "rank": 455,
+      "of": 164466,
+      "top": 0.28
+    },
+    {
+      "he": "מדעי החברה",
+      "en": "Social sciences",
+      "rank": 2409,
+      "of": 723689,
+      "top": 0.33
+    },
+    {
+      "he": "כל התחומים",
+      "en": "All fields",
+      "rank": 33100,
+      "of": 9375746,
+      "top": 0.35
+    },
+    {
+      "he": "בינה מלאכותית יוצרת",
+      "en": "Generative AI",
+      "rank": 68,
+      "of": 12883,
+      "top": 0.52
+    },
+    {
+      "he": "אובדנות",
+      "en": "Suicide",
+      "rank": 312,
+      "of": 41657,
+      "top": 0.75
+    },
+    {
+      "he": "דיכאון מג'ורי",
+      "en": "Major depressive disorder",
+      "rank": 1410,
+      "of": 88499,
+      "top": 1.59
+    },
+    {
+      "he": "מודלי שפה גדולים",
+      "en": "Large language models",
+      "rank": 512,
+      "of": 29552,
+      "top": 1.73
+    },
+    {
+      "he": "בינה מלאכותית",
+      "en": "Artificial intelligence",
+      "rank": 7281,
+      "of": 241248,
+      "top": 3.02
+    }
   ],
   "flagship": [
-    { "journal": "Nature Machine Intelligence", "jif": 29.8, "year": 2026, "title": "Characterizing the role of reasoning tokens in large language models as state over tokens" },
-    { "journal": "The Lancet Psychiatry", "jif": 24.8, "year": 2024, "title": "Mental health volunteers after the Oct 7 Gaza border crisis in Israel: Silent warriors" },
-    { "journal": "Nature Reviews Psychology", "jif": 22.0, "year": 2025, "title": "The promise and pitfalls of generative AI" },
-    { "journal": "The American Journal of Bioethics", "jif": 20.8, "year": 2024, "title": "Beyond personhood: Ethical paradigms in the generative artificial intelligence era" },
-    { "journal": "The American Journal of Bioethics", "jif": 17.0, "year": 2023, "title": "The artificial third: Utilizing ChatGPT in mental health" }
+    {
+      "journal": "Nature Machine Intelligence",
+      "jif": 29.8,
+      "year": 2026,
+      "title": "Characterizing the role of reasoning tokens in large language models as state over tokens"
+    },
+    {
+      "journal": "Nature Machine Intelligence",
+      "jif": 29.8,
+      "year": 2026,
+      "title": "Humans perceive wrong narratives from AI reasoning texts (accepted)"
+    },
+    {
+      "journal": "The Lancet Psychiatry",
+      "jif": 24.8,
+      "year": 2024,
+      "title": "Mental health volunteers after the Oct 7 Gaza border crisis in Israel: Silent warriors"
+    },
+    {
+      "journal": "Nature Reviews Psychology",
+      "jif": 22.0,
+      "year": 2025,
+      "title": "The promise and pitfalls of generative AI"
+    },
+    {
+      "journal": "The American Journal of Bioethics",
+      "jif": 20.8,
+      "year": 2024,
+      "title": "Beyond personhood: Ethical paradigms in the generative artificial intelligence era"
+    },
+    {
+      "journal": "The American Journal of Bioethics",
+      "jif": 17.0,
+      "year": 2023,
+      "title": "The artificial third: Utilizing ChatGPT in mental health"
+    }
+  ],
+  "q1Recent": {
+    "since": 2025,
+    "count": 35,
+    "ranked": 42,
+    "percent": 83
+  },
+  "researchGate": {
+    "ris": 1411,
+    "peers": 99,
+    "all": 94,
+    "reads": 24677,
+    "recs": 171
+  },
+  "bibliometric": {
+    "studies": 15,
+    "first": 4
+  },
+  "medianPercentile": [
+    [
+      2020,
+      54
+    ],
+    [
+      2021,
+      60
+    ],
+    [
+      2022,
+      73
+    ],
+    [
+      2023,
+      75
+    ],
+    [
+      2024,
+      82
+    ],
+    [
+      2025,
+      84
+    ],
+    [
+      2026,
+      89
+    ]
+  ],
+  "jifBands": [
+    [
+      "≥ 20",
+      5
+    ],
+    [
+      "10–20",
+      2
+    ],
+    [
+      "5–10",
+      19
+    ],
+    [
+      "3–5",
+      33
+    ],
+    [
+      "< 3",
+      20
+    ]
   ]
 }

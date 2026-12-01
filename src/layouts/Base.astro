@@ -1,7 +1,6 @@
 ---
 import '../styles/global.css';
 import { t, profile, href, type Lang } from '../i18n';
-import NameMark from '../components/NameMark.astro';
 
 interface Props {
   lang: Lang;
@@ -33,7 +32,6 @@ const footerLinks = [
   [profile.linkedin, 'LinkedIn'],
   [profile.github, 'GitHub'],
 ];
-const bigName = `${s.firstName} ${s.lastName}`;
 ---
 
 <!doctype html>
@@ -111,13 +109,7 @@ const bigName = `${s.firstName} ${s.lastName}`;
             <a class="btn btn--light" href={u} data-magnetic>{label} <span class="arr" aria-hidden="true">↗</span></a>
           ))}
         </div>
-        {lang === 'he' ? (
-          <div class="ftr__mark" aria-hidden="true"><NameMark layout="line" label={s.name} /></div>
-        ) : (
-          <div class="ftr__big" aria-hidden="true">
-            {[...bigName].map((c) => (c === ' ' ? ' ' : <span class="ch">{c}</span>))}
-          </div>
-        )}
+        <div class="ftr__big ftr__big--type" aria-hidden="true"><span>{s.firstName}</span> <b>{s.lastName}</b></div>
         <div class="ftr__bottom">
           <span>© {new Date().getFullYear()} {s.name} · {s.footer}</span>
           <a href="#top" style="text-decoration:none" onclick="scrollTo({top:0,behavior:'smooth'});return false;">↑ TOP</a>

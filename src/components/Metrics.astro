@@ -1,6 +1,7 @@
 ---
 // Research metrics (content/metrics.json): Google Scholar totals, citations per year,
-// ScholarGPS world ranks on a log scale, and the flagship journals. All numbers carry their date.
+// ScholarGPS world ranks on a log scale, journal standing over time, impact-factor bands
+// and the flagship journals. All numbers carry their date.
 import type { Lang } from '../i18n';
 import m from '../../content/metrics.json';
 
@@ -8,13 +9,20 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const he = lang === 'he';
 const T = he
-  ? { kicker: 'המחקר במספרים', title: 'במספרים', cites: 'ציטוטים', h: 'מדד h', i10: 'מדד i10', arts: 'מאמרים שפיטים', q1: 'מהמאמרים המדורגים בכתבי עת ברבעון העליון (Q1)', jif: 'מאמרים בכתבי עת עם מקדם השפעה 20 ומעלה', perYear: 'ציטוטים לפי שנה', soFar: 'עד נובמבר', world: 'המקום בעולם', worldLead: 'ScholarGPS מדרג את כל החוקרים שמפרסמים, לפי פוריות, השפעה ואיכות. כך נראה המקום שלי בכל אוכלוסייה.', of: 'מתוך', scholars: 'חוקרים', top: 'העליונים', flag: 'כתבי העת המובילים', src: 'מקורות: Google Scholar ו-ScholarGPS (חמש השנים האחרונות, בלי ציטוט עצמי). נכון ל-' }
-  : { kicker: 'The research in numbers', title: 'In numbers', cites: 'citations', h: 'h-index', i10: 'i10-index', arts: 'refereed articles', q1: 'of ranked articles are in top-quartile (Q1) journals', jif: 'articles in journals with an impact factor of 20 or more', perYear: 'Citations per year', soFar: 'to November', world: 'Standing in the world', worldLead: 'ScholarGPS ranks every publishing scholar by productivity, impact and quality. This is my position in each population.', of: 'of', scholars: 'scholars', top: 'top', flag: 'Flagship journals', src: 'Sources: Google Scholar and ScholarGPS (prior five years, self-citations excluded). As of ' };
+  ? { kicker: 'המחקר במספרים', title: 'במספרים', cites: 'ציטוטים', h: 'מדד h', i10: 'מדד i10', arts: 'מאמרים שפיטים', q1: 'מהמאמרים המדורגים בכתבי עת ברבעון העליון (Q1)', q1r: 'ברבעון העליון מאז 2025', jif: 'מאמרים בכתבי עת עם מקדם השפעה 20 ומעלה', rg: 'ב-ResearchGate, מעל עמיתים שהתחילו לפרסם ב-2020', rgSub: 'Research Interest Score', bib: 'סקירות ביבליומטריות בלתי תלויות מציבות אותי בין עשרת המחברים המובילים', bibFirst: 'מהן במקום הראשון', perYear: 'ציטוטים לפי שנה', soFar: 'עד נובמבר', world: 'המקום בעולם', worldLead: 'ScholarGPS מדרג את כל החוקרים שמפרסמים, לפי פוריות, השפעה ואיכות. כך נראה המקום שלי בכל אוכלוסייה.', of: 'מתוך', scholars: 'חוקרים', top: 'העליונים', stand: 'כתבי העת עולים מדרגה', standLead: 'האחוזון החציוני של כתבי העת שבהם פרסמתי בכל שנה, בקטגוריה הטובה שלהם ב-JCR.', jifT: 'לפי מקדם השפעה', jifLead: 'כמה מאמרים יש בכל טווח של מקדם השפעה, מתוך 79 שיש להם כזה.', flag: 'כתבי העת המובילים', src: 'מקורות: Google Scholar, ScholarGPS (חמש השנים האחרונות, בלי ציטוט עצמי), ResearchGate ו-Clarivate JCR. נכון ל-' }
+  : { kicker: 'The research in numbers', title: 'In numbers', cites: 'citations', h: 'h-index', i10: 'i10-index', arts: 'refereed articles', q1: 'of ranked articles are in top-quartile (Q1) journals', q1r: 'in Q1 journals since 2025', jif: 'articles in journals with an impact factor of 20 or more', rg: 'on ResearchGate, above peers who first published in 2020', rgSub: 'Research Interest Score', bib: 'independent bibliometric studies place me among the ten most productive authors', bibFirst: 'of them rank me first', perYear: 'Citations per year', soFar: 'to November', world: 'Standing in the world', worldLead: 'ScholarGPS ranks every publishing scholar by productivity, impact and quality. This is my position in each population.', of: 'of', scholars: 'scholars', top: 'top', stand: 'The journals keep climbing', standLead: 'Median percentile of the year\'s journals in their best JCR category.', jifT: 'By impact factor', jifLead: 'How many articles sit in each impact-factor band, of the 79 that have one.', flag: 'Flagship journals', src: 'Sources: Google Scholar, ScholarGPS (prior five years, self-citations excluded), ResearchGate and Clarivate JCR. As of ' };
 const n = (x: number) => x.toLocaleString('en-US');
 const maxC = Math.max(...m.citationsByYear.map((c) => c[1]));
 const date = m.asOf.split('-').reverse().join('.');
-// log scale: top 0.1% at the far end, top 1% at the start
-const pos = (top: number) => Math.min(100, Math.max(0, ((Math.log10(1) - Math.log10(top)) / (Math.log10(1) - Math.log10(0.1))) * 100));
+// log scale: top 10% at the start, top 0.1% at the far end
+const pos = (top: number) => Math.min(100, Math.max(0, ((1 - Math.log10(top)) / 2) * 100));
+// journal standing line (SVG, 0..100 percentile mapped to 40..100)
+const mp = m.medianPercentile;
+const sx = (i: number) => 30 + (i * 540) / (mp.length - 1);
+const sy = (v: number) => 170 - ((v - 40) / 60) * 150;
+const linePath = mp.map(([, v], i) => `${i ? 'L' : 'M'}${sx(i).toFixed(1)},${sy(v).toFixed(1)}`).join(' ');
+const areaPath = `${linePath} L${sx(mp.length - 1)},170 L${sx(0)},170 Z`;
+const maxBand = Math.max(...m.jifBands.map((b) => b[1] as number));
 ---
 
 <section class="sec metrics" data-shape="rest">
@@ -33,6 +41,12 @@ const pos = (top: number) => Math.min(100, Math.max(0, ((Math.log10(1) - Math.lo
       <div class="mx__tile"><b data-count={m.articles}>{m.articles}</b><span>{T.arts}</span></div>
       <div class="mx__tile"><b dir="ltr"><span data-count={m.q1.percent}>{m.q1.percent}</span>%</b><span>{T.q1} ({m.q1.count}/{m.q1.ranked})</span></div>
       <div class="mx__tile"><b data-count={m.jif20}>{m.jif20}</b><span>{T.jif}</span></div>
+    </div>
+
+    <div class="mx__tiles mx__tiles--2" data-reveal>
+      <div class="mx__tile mx__tile--big"><b><span data-count={m.bibliometric.studies}>{m.bibliometric.studies}</span></b><span>{T.bib} · <strong data-count={m.bibliometric.first}>{m.bibliometric.first}</strong> {T.bibFirst}</span></div>
+      <div class="mx__tile"><b dir="ltr"><span data-count={m.q1Recent.percent}>{m.q1Recent.percent}</span>%</b><span>{T.q1r} ({m.q1Recent.count}/{m.q1Recent.ranked})</span></div>
+      <div class="mx__tile"><b dir="ltr"><span data-count={m.researchGate.peers}>{m.researchGate.peers}</span>%</b><span>{T.rg} · {T.rgSub} {n(m.researchGate.ris)}</span></div>
     </div>
 
     <div class="mx__grid">
@@ -60,6 +74,39 @@ const pos = (top: number) => Math.min(100, Math.max(0, ((Math.log10(1) - Math.lo
               <span class="mx__rank" dir="ltr">#{n(r.rank)}</span>
               <span class="mx__track" dir="ltr"><i></i></span>
               <span class="mx__of">{T.of} {n(r.of)} {T.scholars} · <b dir="ltr">{r.top}%</b> {T.top}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <div class="mx__grid">
+      <div class="mx__panel" data-reveal>
+        <h3>{T.stand}</h3>
+        <p class="mx__lead">{T.standLead}</p>
+        <svg class="mx__line" viewBox="0 0 600 200" dir="ltr" role="img" aria-label={mp.map(([y, v]) => `${y}: ${v}`).join(', ')}>
+          {[50, 75, 90].map((g) => <g><line x1="30" x2="570" y1={sy(g)} y2={sy(g)} class="mx__grid-l" /><text x="2" y={sy(g) + 4} class="mx__ax">{g}</text></g>)}
+          <path d={areaPath} class="mx__area" />
+          <path d={linePath} class="mx__path" pathLength="1" />
+          {mp.map(([y, v], i) => (
+            <g>
+              <circle cx={sx(i)} cy={sy(v)} r="5" class="mx__pt" />
+              <text x={sx(i)} y={sy(v) - 12} text-anchor="middle" class="mx__val">{v}</text>
+              <text x={sx(i)} y="194" text-anchor="middle" class="mx__ax">{y}</text>
+            </g>
+          ))}
+        </svg>
+      </div>
+
+      <div class="mx__panel" data-reveal="1">
+        <h3>{T.jifT}</h3>
+        <p class="mx__lead">{T.jifLead}</p>
+        <ul class="mx__bands" dir="ltr">
+          {m.jifBands.map(([label, c], i) => (
+            <li style={`--i:${i}`} class={i < 2 ? 'hot' : ''}>
+              <span class="mx__band-l">{label}</span>
+              <span class="mx__dots">{Array.from({ length: c as number }, () => <i></i>)}</span>
+              <b>{c}</b>
             </li>
           ))}
         </ul>

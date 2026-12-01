@@ -56,10 +56,15 @@ const roleChip = { keynote: 'chip chip--clay', plenary: 'chip chip--camel', invi
     <div class="wrap hero__grid" data-reveal>
       <div>
         <span class="hero__kicker"><i></i>{s.heroKicker}</span>
-        <h1 class="hero__name hero__name--dots">
+        <h1 class="hero__name hero__name--type">
           <span class="sr">{s.name}</span>
           <span class="hero__title" aria-hidden="true">{s.title}</span>
-          <canvas class="namedots" data-text={`${s.firstName}|${s.lastName}`} aria-hidden="true"></canvas>
+          <span class="nt" aria-hidden="true">
+            <span class="nt__first">{[...s.firstName].map((c, i) => <span class="ch" style={`--i:${i}`}>{c}</span>)}</span>
+            <span class="nt__last">{[...s.lastName].map((c, i) => <span class="ch" style={`--i:${i + s.firstName.length + 1}`}>{c}</span>)}</span>
+          </span>
+          <span class="nt__rule" aria-hidden="true"></span>
+          <span class="nt__alt" aria-hidden="true" dir={lang === 'he' ? 'ltr' : 'rtl'} lang={lang === 'he' ? 'en' : 'he'}>{lang === 'he' ? 'Zohar Elyoseph' : 'זוהר אליוסף'}</span>
         </h1>
         <p class="hero__tag">
           {marked(s.taglineMarked).map((p) => (p.mark ? <span class="mark">{p.text}</span> : p.text))}

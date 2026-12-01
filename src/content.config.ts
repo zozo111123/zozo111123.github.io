@@ -106,6 +106,7 @@ export const collections = {
       kind: z.enum(['article', 'tv', 'radio', 'podcast', 'video', 'lecture', 'webinar', 'interview', 'post']),
       lang: z.enum(['he', 'en']),
       summary: z.string().optional(),
+      hook: z.string().optional(),
       image: z.string().optional(),
     }),
   }),

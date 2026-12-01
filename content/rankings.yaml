@@ -13,6 +13,39 @@
   source: "Rama & Jannah (2025), SCHOULID 10(3)"
   where: "Table 4"
   doi: "10.23916/086856011"
+- id: "qi2025"
+  rank: 1
+  tied: false
+  he: { field: "בינה מלאכותית יוצרת בהערכה" }
+  en: { field: "Generative AI in assessment" }
+  papers: 6
+  docs: 816
+  data: "Web of Science, 2019–2024"
+  source: "Qi & Zhu (2025), Proceedings of ESET '24 (ACM)"
+  where: "Table 3"
+  doi: "10.1145/3704217.3704224"
+- id: "sabirova2025"
+  rank: 1
+  tied: false
+  he: { field: "ChatGPT בהערכה בלימודי שפה" }
+  en: { field: "ChatGPT in language-learning assessment" }
+  papers: 4
+  docs: 150
+  data: "Web of Science, 2023–2024"
+  source: "Sabirova et al. (2025), Forum for Linguistic Studies 7(8)"
+  where: "Section 3.2, Figure 3"
+  doi: "10.30564/fls.v7i8.10340"
+- id: "xiao2026"
+  rank: 1
+  tied: true
+  he: { field: "בינה מלאכותית בהתערבויות בבריאות הנפש", note: "מאמר טרום פרסום (preprint), טרם עבר שיפוט עמיתים" }
+  en: { field: "AI in mental-health interventions", note: "preprint, not yet peer reviewed" }
+  papers: 14
+  docs: 1685
+  data: "Web of Science, up to 07.2026"
+  source: "Xiao et al. (2026), Research Square (preprint)"
+  where: "Section 2.4, Table 3"
+  doi: "10.21203/rs.3.rs-10741905/v1"
 - id: "rodriguez2025"
   rank: 2
   tied: false
@@ -46,6 +79,50 @@
   source: "Wang, Salman & Duraipandi (2026), Journal of Emerging Applied AI 2(3)"
   where: "Section 3.2, Figure 4A"
   doi: "10.65563/jeaai.v2i3.107"
+- id: "gliga2026"
+  rank: 3
+  tied: true
+  he: { field: "בינה מלאכותית יוצרת בהשכלה הגבוהה" }
+  en: { field: "Generative AI in higher education" }
+  papers: 5
+  docs: 2000
+  data: "Web of Science, 2022–2026"
+  source: "Gliga & Barbu (2026), Proceedings of the 20th International Conference on Business Excellence"
+  where: "Table 1"
+  doi: "10.2478/picbe-2026-0212"
+- id: "chen2026"
+  rank: 3
+  tied: true
+  he: { field: "בינה מלאכותית יוצרת במחקר הדיכאון", note: "המקום משותף לפחות לשמונה מחברים, שני מאמרים לכל אחד" }
+  en: { field: "Generative AI in depression research", note: "place shared by at least eight authors with 2 papers each" }
+  papers: 2
+  docs: 115
+  data: "Web of Science, 01.2023–07.2025"
+  source: "Chen et al. (2026), Digital Health 12"
+  where: "Supplementary Figure 2"
+  doi: "10.1177/20552076261455239"
+- id: "wangf2024"
+  rank: 4
+  tied: true
+  he: { field: "ChatGPT בסיעוד", note: "המקום משותף לפחות ל־17 מחברים, שני מאמרים לכל אחד" }
+  en: { field: "ChatGPT in nursing", note: "place shared by at least 17 authors with 2 papers each" }
+  papers: 2
+  docs: 81
+  data: "Web of Science, up to 06.2024"
+  source: "Wang et al. (2024), Frontiers in Medicine 11"
+  where: "Figure 8"
+  doi: "10.3389/fmed.2024.1521712"
+- id: "xiong2025"
+  rank: 5
+  tied: true
+  he: { field: "מחקר בינה מלאכותית יוצרת" }
+  en: { field: "Generative AI research" }
+  papers: 9
+  docs: 2834
+  data: "Web of Science, 11.2022–06.2024"
+  source: "Xiong & Zeng (2025), Proceedings of ICBDE '24 (ACM)"
+  where: "Table 2"
+  doi: "10.1145/3704289.3704300"
 - id: "zhao2026"
   rank: 6
   tied: false
