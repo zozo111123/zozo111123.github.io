@@ -25,3 +25,4 @@ pnpm-debug.log*
 
 # tool output (renders of the dot sculptures)
 tools/out/
+public/fonts-test.html

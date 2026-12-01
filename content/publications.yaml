@@ -714,6 +714,7 @@
   title: "Understanding and Regulating Advanced Emotional Capabilities in Artificial Intelligence (AI) Systems"
   authors: "Elyoseph, Z., Refoua, E., Tavory, T., Meinlschmidt, G., Yirmiya, K., & Fonagy, P."
   url: "https://doi.org/10.31234/osf.io/dc3qf_v2"
+  venue: "Humanities and Social Sciences Communications"
   status: "Accepted"
 
 - id: "j90"
@@ -780,13 +781,14 @@
   venue: "European Psychiatry (EPA 2025, European Congress of Psychiatry, abstracts)"
   doi: "10.1192/j.eurpsy.2025.1140"
 
-- id: "pr1"
-  type: "preprint"
-  year: 2025
+- id: "j93"
+  type: "journal"
+  year: 2026
   title: "Humans perceive wrong narratives from AI reasoning texts"
   authors: "Levy, M., Elyoseph, Z., & Goldberg, Y."
-  venue: "arXiv"
+  venue: "Nature Machine Intelligence"
   url: "https://arxiv.org/abs/2508.16599"
+  status: "Accepted"
 
 - id: "pr2"
   type: "preprint"

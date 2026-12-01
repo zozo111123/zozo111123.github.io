@@ -48,7 +48,7 @@ const label = (k: string) => (s.kinds as Record<string, string>)[k] ?? k;
               ))}
             </div>
           )}
-          <div class="grid-cards">
+          <div class="grid-cards press-grid">
             {media.map((m, i) => <div data-reveal={i % 3} data-kind={m.data.kind}><MediaCard lang={lang} item={m} /></div>)}
           </div>
         </>

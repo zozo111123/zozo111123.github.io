@@ -912,3 +912,66 @@ a.mx__tile:hover { background: var(--cream); }
 .mx__src { margin: 14px 0 0; font-family: var(--f-mono); font-size: 0.68rem; color: var(--ink-2); }
 @media (max-width: 900px) { .mx__tiles { grid-template-columns: 1fr 1fr; } .mx__tile { border-inline-start: 0; border-top: 1px solid var(--line); } .mx__tile--big { grid-column: 1 / -1; border-top: 0; } .mx__grid { grid-template-columns: 1fr; } }
 .mx__tile b span { font: inherit; color: inherit; line-height: inherit; }
+
+/* ==========================================================================
+   v5: a literary type system instead of a generic sans: Newsreader (Latin) with Noto Serif Hebrew
+   for text, Frank Ruhl Libre 900 for headlines, mono only for small labels.
+   ========================================================================== */
+:root { --f-body: 'Newsreader', 'Noto Serif Hebrew', Georgia, serif; --f-mono: 'JetBrains Mono', ui-monospace, monospace; }
+body { font-size: 1.1rem; line-height: 1.7; font-optical-sizing: auto; }
+.pcard__title, .pstage__title { font-family: var(--f-head); font-weight: 800; letter-spacing: -0.005em; }
+.pcard__meta, .pstage__au, .lead, .bio p { font-family: var(--f-body); }
+.nav a, .pill, .btn, .chip, .kicker { font-family: var(--f-mono); }
+.hero__intro, .lead { font-weight: 400; }
+
+/* ---------- Press wall: every item an editorial piece ---------- */
+.press-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 22px; grid-auto-flow: dense; align-items: stretch; }
+.press-grid > div:nth-child(7n + 1) { grid-column: span 2; }
+.press-grid > div:nth-child(7n + 5) { grid-row: span 2; }
+.press-grid > div { display: flex; }
+.press { position: relative; flex: 1; display: flex; flex-direction: column; background: var(--paper); color: var(--ink); text-decoration: none; border: 1px solid var(--line); border-top: 5px solid var(--c); border-radius: 4px 4px 18px 18px; box-shadow: var(--soft); overflow: hidden; transition: transform 0.4s var(--ease-out), box-shadow 0.4s; }
+.press:hover { transform: translateY(-6px); box-shadow: 0 2px 4px rgb(26 23 20 / 0.06), 0 30px 54px -28px rgb(26 23 20 / 0.45); }
+.press__img { position: relative; aspect-ratio: 16 / 8; background: var(--c); overflow: hidden; }
+.press__img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(0.85); transition: transform 0.8s var(--ease-out); }
+.press:hover .press__img img { transform: scale(1.05); }
+.press__body { display: flex; flex-direction: column; gap: 10px; padding: 18px 22px 22px; flex: 1; }
+.press__top { display: flex; align-items: center; gap: 8px; font-family: var(--f-mono); font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-2); }
+.press__top i { width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
+.press__top span { margin-inline-start: auto; letter-spacing: 0.06em; }
+.press__outlet { font-family: var(--f-display); font-weight: 900; font-size: clamp(1.7rem, 2.4vw, 2.3rem); line-height: 1; color: var(--c); letter-spacing: -0.01em; }
+html[lang='en'] .press__outlet { font-style: italic; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-weight: 700; }
+.press__title { font-family: var(--f-head); font-weight: 700; font-size: 1.12rem; line-height: 1.32; }
+.press__sum { margin: 0; font-size: 0.98rem; line-height: 1.6; color: var(--ink-2); }
+.press__go { margin-top: auto; padding-top: 6px; font-family: var(--f-mono); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--c); }
+.press-grid > div:nth-child(7n + 1) .press__title { font-size: clamp(1.45rem, 2.4vw, 2rem); line-height: 1.2; }
+.press-grid > div:nth-child(7n + 1) .press__sum { font-size: 1.1rem; }
+.press-grid > div:nth-child(7n + 1) .press__outlet { font-size: clamp(2.2rem, 3.6vw, 3.2rem); }
+.press--podcast, .press--interview { background: #fffaf3; }
+.press--video { border-radius: 4px 4px 18px 18px; }
+@media (max-width: 700px) { .press-grid > div:nth-child(7n + 1), .press-grid > div:nth-child(7n + 5) { grid-column: auto; grid-row: auto; } }
+
+/* ---------- v6: bigger. Paper cards and press items were too small. ---------- */
+.plist { grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr)); gap: 28px; }
+.pcard { min-height: 560px; border-radius: 22px; }
+.pcard__body { padding: 230px 26px 26px; gap: 12px; }
+.pcard__title { font-size: 1.5rem; line-height: 1.28; font-weight: 800; }
+.pcard__meta { font-size: 0.98rem; line-height: 1.55; -webkit-line-clamp: 3; line-clamp: 3; }
+.pcard__top { padding: 18px; font-size: 0.78rem; }
+.pcard__pill, .pcard__go { min-height: 32px; padding: 0 14px; }
+.pcard__tags .chip { font-size: 0.74rem; padding: 3px 12px; }
+.pcard__art .art--live { object-position: 50% 20%; }
+.pcard::after { background: linear-gradient(to top, rgb(15 33 27 / 0.97) 0%, rgb(15 33 27 / 0.94) 38%, rgb(15 33 27 / 0.6) 56%, rgb(15 33 27 / 0) 78%); }
+.press-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); gap: 28px; }
+.press__body { padding: 24px 28px 28px; gap: 14px; }
+.press__outlet { font-size: clamp(2.2rem, 3vw, 2.9rem); }
+.press__title { font-size: 1.42rem; line-height: 1.3; }
+.press__sum { font-size: 1.12rem; line-height: 1.65; }
+.press__top { font-size: 0.76rem; }
+.press__go { font-size: 0.8rem; }
+.press-grid > div:nth-child(7n + 1) .press__title { font-size: clamp(1.8rem, 3vw, 2.5rem); }
+.press-grid > div:nth-child(7n + 1) .press__outlet { font-size: clamp(2.8rem, 4.4vw, 4rem); }
+.press-grid > div:nth-child(7n + 1) .press__sum { font-size: 1.25rem; }
+.chapter__box h3 { font-size: clamp(2rem, 3.4vw, 3rem); } .chapter__box p { font-size: 1.12rem; } .stack__papers li { font-size: 1.02rem; }
+.rank__field { font-size: 1.45rem; } .rank__of { font-size: 1.05rem; } .rank__src { font-size: 0.74rem; }
+.mx__field { font-size: 1.1rem; } .mx__tile span { font-size: 0.92rem; }
+.talk__title { font-size: 1.28rem; } .talk__meta { font-size: 1.02rem; }

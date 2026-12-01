@@ -195,7 +195,7 @@ const roleChip = { keynote: 'chip chip--clay', plenary: 'chip chip--camel', invi
           </div>
           <a class="link-arrow" style="color:var(--green)" href={href(lang, 'media/')}>{s.allMedia} <span class="arr" aria-hidden="true">{arrow}</span></a>
         </div>
-        <div class="grid-cards">
+        <div class="grid-cards press-grid">
           {media.slice(0, 6).map((m, i) => <div data-reveal={i % 3}><MediaCard lang={lang} item={m} /></div>)}
         </div>
       </div>
