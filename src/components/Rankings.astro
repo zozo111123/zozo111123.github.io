@@ -1,0 +1,39 @@
+---
+// Bibliometric rankings (content/rankings.yaml): a green band of rank cards, each linking to the review's DOI.
+import { t, type Lang } from '../i18n';
+import { getRankings } from '../data';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t[lang];
+const rankings = await getRankings();
+const n = (x: number) => x.toLocaleString('en-US');
+---
+
+{rankings.length > 0 && (
+  <section class="band sec ranks" data-shape="globe" data-shape-at="end" data-shape-size="0.78">
+    <div class="wrap">
+      <div class="sec__head" data-reveal>
+        <div>
+          <span class="kicker">{s.rankKicker}</span>
+          <h2 class="sec__title">{s.rankTitle}</h2>
+        </div>
+      </div>
+      <p class="lead ranks__intro" data-reveal="1">{s.rankIntro}</p>
+      <div class="ranks__grid">
+        {rankings.map((r, i) => (
+          <div data-reveal={i % 4}>
+            <a class="rank" href={`https://doi.org/${r.data.doi}`} target="_blank" rel="noopener" data-tilt="7">
+              <span class="rank__place">{r.data.tied ? s.tiedLabel : s.placeLabel}</span>
+              <b class="rank__num" dir="ltr"><small>#</small><span data-count={r.data.rank}>{r.data.rank}</span></b>
+              <h3 class="rank__field">{r.data[lang].field}</h3>
+              <p class="rank__of">{s.rankOf.replace('{n}', n(r.data.papers)).replace('{d}', n(r.data.docs))}</p>
+              {r.data[lang].note && <p class="rank__note">{r.data[lang].note}</p>}
+              <p class="rank__src ltr">{r.data.source} · {r.data.data} · {r.data.where} ↗</p>
+            </a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+)}

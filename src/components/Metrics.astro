@@ -1,0 +1,79 @@
+---
+// Research metrics (content/metrics.json): Google Scholar totals, citations per year,
+// ScholarGPS world ranks on a log scale, and the flagship journals. All numbers carry their date.
+import type { Lang } from '../i18n';
+import m from '../../content/metrics.json';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const he = lang === 'he';
+const T = he
+  ? { kicker: 'המחקר במספרים', title: 'במספרים', cites: 'ציטוטים', h: 'מדד h', i10: 'מדד i10', arts: 'מאמרים שפיטים', q1: 'מהמאמרים המדורגים בכתבי עת ברבעון העליון (Q1)', jif: 'מאמרים בכתבי עת עם מקדם השפעה 20 ומעלה', perYear: 'ציטוטים לפי שנה', soFar: 'עד נובמבר', world: 'המקום בעולם', worldLead: 'ScholarGPS מדרג את כל החוקרים שמפרסמים, לפי פוריות, השפעה ואיכות. כך נראה המקום שלי בכל אוכלוסייה.', of: 'מתוך', scholars: 'חוקרים', top: 'העליונים', flag: 'כתבי העת המובילים', src: 'מקורות: Google Scholar ו-ScholarGPS (חמש השנים האחרונות, בלי ציטוט עצמי). נכון ל-' }
+  : { kicker: 'The research in numbers', title: 'In numbers', cites: 'citations', h: 'h-index', i10: 'i10-index', arts: 'refereed articles', q1: 'of ranked articles are in top-quartile (Q1) journals', jif: 'articles in journals with an impact factor of 20 or more', perYear: 'Citations per year', soFar: 'to November', world: 'Standing in the world', worldLead: 'ScholarGPS ranks every publishing scholar by productivity, impact and quality. This is my position in each population.', of: 'of', scholars: 'scholars', top: 'top', flag: 'Flagship journals', src: 'Sources: Google Scholar and ScholarGPS (prior five years, self-citations excluded). As of ' };
+const n = (x: number) => x.toLocaleString('en-US');
+const maxC = Math.max(...m.citationsByYear.map((c) => c[1]));
+const date = m.asOf.split('-').reverse().join('.');
+// log scale: top 0.1% at the far end, top 1% at the start
+const pos = (top: number) => Math.min(100, Math.max(0, ((Math.log10(1) - Math.log10(top)) / (Math.log10(1) - Math.log10(0.1))) * 100));
+---
+
+<section class="sec metrics" data-shape="rest">
+  <div class="wrap">
+    <div class="sec__head" data-reveal>
+      <div>
+        <span class="kicker">{T.kicker}</span>
+        <h2 class="sec__title">{T.title}</h2>
+      </div>
+    </div>
+
+    <div class="mx__tiles" data-reveal>
+      <a class="mx__tile mx__tile--big" href={m.scholar.url} target="_blank" rel="noopener"><b data-count={m.scholar.citations}>{n(m.scholar.citations)}</b><span>{T.cites} · Google Scholar ↗</span></a>
+      <div class="mx__tile"><b data-count={m.scholar.h}>{m.scholar.h}</b><span>{T.h}</span></div>
+      <div class="mx__tile"><b data-count={m.scholar.i10}>{m.scholar.i10}</b><span>{T.i10}</span></div>
+      <div class="mx__tile"><b data-count={m.articles}>{m.articles}</b><span>{T.arts}</span></div>
+      <div class="mx__tile"><b dir="ltr"><span data-count={m.q1.percent}>{m.q1.percent}</span>%</b><span>{T.q1} ({m.q1.count}/{m.q1.ranked})</span></div>
+      <div class="mx__tile"><b data-count={m.jif20}>{m.jif20}</b><span>{T.jif}</span></div>
+    </div>
+
+    <div class="mx__grid">
+      <div class="mx__panel" data-reveal>
+        <h3>{T.perYear}</h3>
+        <div class="mx__bars" dir="ltr">
+          {m.citationsByYear.map(([y, c], i) => (
+            <div class="mx__bar" style={`--h:${(c / maxC).toFixed(3)};--i:${i}`}>
+              <span class="mx__bar-n">{n(c)}</span>
+              <i></i>
+              <span class="mx__bar-y">{y}{i === m.citationsByYear.length - 1 ? '*' : ''}</span>
+            </div>
+          ))}
+        </div>
+        <p class="mx__foot">* {T.soFar}</p>
+      </div>
+
+      <div class="mx__panel" data-reveal="1">
+        <h3>{T.world}</h3>
+        <p class="mx__lead">{T.worldLead}</p>
+        <ul class="mx__ranks">
+          {m.scholarGps.map((r, i) => (
+            <li style={`--p:${pos(r.top).toFixed(1)}%;--i:${i}`}>
+              <span class="mx__field">{he ? r.he : r.en}</span>
+              <span class="mx__rank" dir="ltr">#{n(r.rank)}</span>
+              <span class="mx__track" dir="ltr"><i></i></span>
+              <span class="mx__of">{T.of} {n(r.of)} {T.scholars} · <b dir="ltr">{r.top}%</b> {T.top}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <div class="mx__panel mx__flag" data-reveal>
+      <h3>{T.flag}</h3>
+      <ul dir="ltr">
+        {m.flagship.map((f) => (
+          <li><b>{f.jif.toFixed(1)}</b><span><strong>{f.journal}</strong> · {f.year}<em>{f.title}</em></span></li>
+        ))}
+      </ul>
+    </div>
+    <p class="mx__src">{T.src}{date}.</p>
+  </div>
+</section>

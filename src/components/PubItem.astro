@@ -1,0 +1,47 @@
+---
+// A paper as an art card: its picture fills the card, the title sits on a dark fade at the bottom.
+import PaperArt from './PaperArt.astro';
+import { t, splitAuthors, type Lang } from '../i18n';
+import { pubLink } from '../data';
+
+interface Props {
+  lang: Lang;
+  pub: { id: string; data: { type: string; year: number; title: string; authors: string; venue?: string; doi?: string; url?: string; lang?: string; status?: string } };
+  num?: number;
+}
+
+const { lang, pub, num } = Astro.props;
+const p = pub.data;
+const s = t[lang];
+const link = pubLink(p);
+const parts = splitAuthors(p.authors);
+const searchText = `${p.title} ${p.authors} ${p.venue ?? ''} ${p.year}`.toLowerCase();
+const statusLabel = p.status ? ((s.status as Record<string, string>)[p.status] ?? p.status) : null;
+const Tag = link ? 'a' : 'div';
+const hebrew = p.lang === 'he';
+---
+
+<li class="pub" data-type={p.type} data-lang={p.lang ?? 'en'} data-year={p.year} data-text={searchText}>
+  <Tag class="pcard" data-title={p.title} data-authors={p.authors} data-link={link} data-meta={[num !== undefined ? `#${String(num).padStart(3, '0')}` : '', p.year, p.venue, statusLabel, p.type === 'preprint' ? s.preprint : ''].filter(Boolean).join(' · ')} href={link} target={link ? '_blank' : undefined} rel={link ? 'noopener' : undefined} data-tilt="5">
+    <span class="pcard__art"><PaperArt id={pub.id} seed={p.title} /></span>
+    <span class="pcard__top" dir="ltr">
+      <span class="pcard__pill">{num !== undefined ? `#${String(num).padStart(3, '0')} · ` : ''}{p.year}</span>
+      {link && <span class="pcard__go">{s.toPaper} ↗</span>}
+    </span>
+    <span class="pcard__body" dir={hebrew ? 'rtl' : 'ltr'}>
+      {(statusLabel || p.type !== 'journal' || hebrew) && (
+        <span class="pcard__tags">
+          {statusLabel && <span class="chip chip--clay">{statusLabel}</span>}
+          {p.type === 'proceedings' && <span class="chip chip--camel">{s.filters.proceedings}</span>}
+          {p.type === 'preprint' && <span class="chip chip--camel">{s.preprint}</span>}
+          {hebrew && <span class="chip chip--cream">{s.hebrewBadge}</span>}
+        </span>
+      )}
+      <strong class="pcard__title">{p.title}</strong>
+      <span class="pcard__meta">
+        {parts.map((part, i) => (i % 2 === 1 ? <b>{part}</b> : part))}
+        {p.venue && <>{p.authors.trim().endsWith('.') ? ' ' : '. '}<em>{p.venue}</em></>}
+      </span>
+    </span>
+  </Tag>
+</li>

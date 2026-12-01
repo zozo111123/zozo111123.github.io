@@ -1,0 +1,56 @@
+---
+import Base from '../../layouts/Base.astro';
+import PubItem from '../PubItem.astro';
+import Split from '../Split.astro';
+import Rankings from '../Rankings.astro';
+import { t, href, type Lang } from '../../i18n';
+import { getProjects } from '../../data';
+import { getCollection } from 'astro:content';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t[lang];
+
+const projects = await getProjects();
+const allPubs = await getCollection('publications');
+const byId = new Map(allPubs.map((p) => [p.id, p]));
+// Fail loudly if a project points at a publication id that does not exist.
+for (const p of projects) for (const id of p.data.pubs) if (!byId.has(id)) throw new Error(`projects.yaml: "${p.id}" lists unknown publication id "${id}"`);
+---
+
+<Base lang={lang} page="research/" title={s.researchTitle}>
+  <section class="phead" data-shape="network" data-shape-at="end" data-shape-size="0.8">
+    <div class="wrap">
+      <span class="kicker">{s.areasKicker}</span>
+      <h1 class="phead__title"><Split text={s.researchTitle} base={100} /></h1>
+      <p class="lead">{s.researchIntro}</p>
+      <div class="chips" style="margin-top:28px" data-reveal>
+        {projects.map((p, i) => <a class="chip" style="text-decoration:none;color:var(--ink)" href={'#' + p.id}>{String(i + 1).padStart(2, '0')} · {p.data[lang].title}</a>)}
+      </div>
+    </div>
+  </section>
+
+  <Rankings lang={lang} />
+
+  {projects.map((p, i) => (
+    <section id={p.id} class="rline sec band" data-shape={i % 2 === 0 ? 'network' : 'rest'} data-shape-at={i % 2 === 0 ? 'start' : 'center'} data-shape-size={i % 2 === 0 ? '0.85' : '1.7'}>
+      <div class="wrap rline__grid">
+        <span class="rline__num">{String(i + 1).padStart(2, '0')}</span>
+        <div>
+          <h2 data-reveal>{p.data[lang].title}</h2>
+          <p class="rline__sum" data-reveal="1">{p.data[lang].summary}</p>
+          {p.data.link && <p><a class="btn" href={p.data.link}>{s.open} ↗</a></p>}
+          {p.data.pubs.length > 0 && (
+            <div class="rline__papers" data-reveal="2">
+              <h3>{s.relatedPapers}</h3>
+              <ul class="plist">
+                {p.data.pubs.map((id) => <PubItem lang={lang} pub={byId.get(id)!} />)}
+              </ul>
+              <p class="more-note">{s.morePapers} <a class="link-arrow" href={href(lang, 'publications/')}>{s.allPubs} <span class="arr" aria-hidden="true">{lang === 'he' ? '←' : '→'}</span></a></p>
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
+  ))}
+</Base>

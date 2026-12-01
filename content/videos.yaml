@@ -1,0 +1,67 @@
+# Public Facebook videos shown in the video theater (YouTube videos come from media.yaml automatically).
+# id (unique), date "YYYY-MM-DD", url (https://www.facebook.com/<user>/videos/<id>/ or /reel/<id>/),
+# kind: lecture | song | video | interview | demo, he/en titles, thumb (optional path under public/), tall: true for vertical reels.
+
+- id: "fb-metumtam"
+  date: "2026-06-19"
+  url: "https://www.facebook.com/zohar.elyoseph/videos/2718893971839870/"
+  kind: "song"
+  he: { title: "מטומטם" }
+  en: { title: "Dumb (מטומטם)" }
+  tall: true
+
+- id: "fb-who-are-we"
+  date: "2025-09-07"
+  url: "https://www.facebook.com/zohar.elyoseph/videos/1470179080772175/"
+  kind: "song"
+  he: { title: "שיר על עולם ששואל את הבינה מי אנחנו" }
+  en: { title: "A song about a world that asks AI who we are" }
+
+- id: "fb-enosh"
+  date: "2025-09-03"
+  url: "https://www.facebook.com/zohar.elyoseph/videos/686119714488427/"
+  kind: "lecture"
+  he: { title: "בינה מלאכותית ובריאות הנפש: קטע מהרצאת הפתיחה בכנס עמותת אנוש" }
+  en: { title: "AI and mental health: a clip from the opening lecture at the Enosh association conference" }
+
+- id: "fb-hebrew-u"
+  date: "2025-07-13"
+  url: "https://www.facebook.com/zohar.elyoseph/videos/1727722564506636/"
+  kind: "lecture"
+  he: { title: "בריאות הנפש מנקודת המבט של בינה מלאכותית יוצרת: הרצאה באוניברסיטה העברית" }
+  en: { title: "Mental health from the perspective of generative AI: a lecture at the Hebrew University" }
+
+- id: "fb-song-2025"
+  date: "2025-06-27"
+  url: "https://www.facebook.com/zohar.elyoseph/videos/2108448206307467/"
+  kind: "song"
+  he: { title: "שיר הבינה של 2025" }
+  en: { title: "The AI Song of 2025" }
+
+- id: "fb-babel"
+  date: "2024-10-16"
+  url: "https://www.facebook.com/zohar.elyoseph/videos/519489287508710/"
+  kind: "demo"
+  he: { title: "מגדל בבל 2.0: סימולטור לתרגול הערכת סיכון אובדני בשפות רבות" }
+  en: { title: "Tower of Babel 2.0: a simulator for practising suicide-risk assessment in many languages" }
+
+- id: "fb-songs-game"
+  date: "2024-09-25"
+  url: "https://www.facebook.com/zohar.elyoseph/videos/1316492539732069/"
+  kind: "demo"
+  he: { title: "משחק זיהוי רגשות בשירים עם עוזר קולי" }
+  en: { title: "An emotion-recognition-in-songs game with a voice assistant" }
+
+- id: "fb-chais"
+  date: "2024-08-09"
+  url: "https://www.facebook.com/zohar.elyoseph/videos/1574046166790993/"
+  kind: "lecture"
+  he: { title: "הפסיכולוגיה של הבינה המלאכותית: הרצאת הסיום בכנס צ'ייס, האוניברסיטה הפתוחה" }
+  en: { title: "The psychology of artificial intelligence: closing lecture at the Chais conference, the Open University" }
+
+- id: "fb-lullaby"
+  date: "2024-07-07"
+  url: "https://www.facebook.com/zohar.elyoseph/videos/1246038646746403/"
+  kind: "song"
+  he: { title: "שיר ערש מלאכותי" }
+  en: { title: "An artificial lullaby" }

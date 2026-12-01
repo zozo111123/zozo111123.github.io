@@ -1,0 +1,71 @@
+---
+// Picture behind a paper card. When an illustration exists (public/images/papers/<id>.webp) it is used;
+// otherwise a cut-paper composition is drawn here from a seed, in the same print language and palette,
+// so every paper always has a picture. Same id + title = same picture on every build.
+import { paperImage } from '../data';
+import { existsSync } from 'node:fs';
+
+interface Props { id: string; seed: string }
+const { id, seed } = Astro.props;
+const img = paperImage(id);
+const coded = existsSync(`src/art/scenes/${id}.ts`); // a dot sculpture written for this paper (src/art)
+
+function rng(str: string) {
+  let h = 1779033703 ^ str.length;
+  for (let i = 0; i < str.length; i++) { h = Math.imul(h ^ str.charCodeAt(i), 3432918353); h = (h << 13) | (h >>> 19); }
+  return () => { h = Math.imul(h ^ (h >>> 16), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909); h ^= h >>> 16; return (h >>> 0) / 4294967296; };
+}
+const r = rng(id + '|' + seed);
+const between = (a: number, b: number) => a + (b - a) * r();
+const pick = <T,>(a: T[]): T => a[Math.floor(r() * a.length)];
+const f = (n: number) => n.toFixed(1);
+const W = 320, H = 200;
+const C = { green: '#1d3d32', green2: '#2f5a49', sage: '#8fa594', camel: '#c2a383', camel2: '#d9c3a5', clay: '#b5714f', cream: '#f4eee2', paper: '#fbf7ef' };
+const S = pick([
+  { bg: C.cream, a: C.green, b: C.camel, c: C.clay, d: C.sage },
+  { bg: C.camel2, a: C.green, b: C.cream, c: C.clay, d: C.green2 },
+  { bg: C.green, a: C.camel2, b: C.sage, c: C.clay, d: C.cream },
+  { bg: C.sage, a: C.green, b: C.cream, c: C.clay, d: C.camel2 },
+  { bg: C.paper, a: C.green2, b: C.camel, c: C.clay, d: C.green },
+  { bg: C.green2, a: C.cream, b: C.camel, c: C.clay, d: C.sage },
+]);
+
+// Cut-paper primitives: edges wobble a little, like scissors and torn paper
+const disc = (cx: number, cy: number, rad: number, fill: string) => {
+  const pts = Array.from({ length: 44 }, (_, i) => { const a = (i / 44) * Math.PI * 2, q = rad * between(0.985, 1.015); return `${f(cx + Math.cos(a) * q)},${f(cy + Math.sin(a) * q)}`; });
+  return `<polygon points="${pts.join(' ')}" fill="${fill}"/>`;
+};
+const torn = (y0: number, y1: number, rough: number, fill: string) => {
+  let d = `M-4,${H + 4} L-4,${f(y0)}`;
+  for (let x = 0; x <= W + 4; x += 12) d += ` L${x},${f(y0 + ((y1 - y0) * x) / W + between(-rough, rough))}`;
+  return `<path d="${d} L${W + 4},${H + 4} Z" fill="${fill}"/>`;
+};
+const stroke = (d: string, col: string, w = 1.6) => `<path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/>`;
+
+const kinds = [
+  // sun over torn hills
+  () => [disc(between(60, 260), between(40, 80), between(20, 38), S.c), torn(between(92, 118), between(84, 124), 3.5, S.b), torn(between(120, 142), between(112, 150), 3, S.a)],
+  // strata
+  () => { const cols = [S.d, S.b, S.a, S.c].sort(() => r() - 0.5); let y = between(48, 70); return [...cols.slice(0, 3).map((c) => { const p = torn(y, y + between(-14, 14), 3, c); y += between(26, 40); return p; }), disc(between(40, 280), between(22, 40), between(8, 14), cols[3])]; },
+  // orbits
+  () => { const cx = between(90, 230), cy = between(60, 90); return [...[30, 50, 72, 96].map((q, i) => `<circle cx="${f(cx)}" cy="${f(cy)}" r="${q}" fill="none" stroke="${i % 2 ? S.b : S.a}" stroke-width="${i === 1 ? 5 : 1.6}"/>`), disc(cx, cy, 12, S.c), disc(cx + 72 * Math.cos(1.1), cy - 72 * Math.sin(1.1), 6, S.a)]; },
+  // dot matrix with one outlier
+  () => { const odd = Math.floor(r() * 21), out: string[] = []; for (let j = 0; j < 3; j++) for (let i = 0; i < 7; i++) { const k = j * 7 + i; out.push(disc(46 + i * 38, 34 + j * 36, k === odd ? 12 : 8, k === odd ? S.c : (i + j) % 3 ? S.a : S.b)); } return out; },
+  // one huge cropped disc, a line and a small accent
+  () => { const left = r() < 0.5; return [disc(left ? between(-30, 40) : between(280, 350), between(60, 130), between(110, 150), S.a), stroke(`M${left ? 150 : 20},${f(between(30, 70))} L${left ? 300 : 170},${f(between(60, 110))}`, S.b, 2), disc(left ? between(200, 280) : between(40, 120), between(40, 80), between(9, 16), S.c)]; },
+  // diagonal split with a disc on the seam
+  () => { const y0 = between(20, 70), y1 = between(100, 150); return [torn(y0, y1, 3, S.a), disc(W / 2 + between(-30, 30), (y0 + y1) / 2 - 6, between(18, 28), S.c), torn(y1 + 18, y1 + between(24, 50), 2.5, S.b)]; },
+  // small network, one node awake
+  () => { const ns = Array.from({ length: 7 }, () => [between(30, 290), between(22, 120)]); const hot = Math.floor(r() * 7); return [...ns.flatMap((a, i) => ns.slice(i + 1).filter(() => r() < 0.42).map((b) => stroke(`M${f(a[0])},${f(a[1])} L${f(b[0])},${f(b[1])}`, S.b, 1.3))), ...ns.map((p, i) => disc(p[0], p[1], i === hot ? 13 : 6.5, i === hot ? S.c : S.a))]; },
+  // paper bars and a small sun
+  () => { const n = 7, bw = 30; return [disc(between(40, 280), between(24, 44), between(9, 15), S.c), ...Array.from({ length: n }, (_, i) => { const top = between(40, 120), x = 24 + i * (bw + 10); return `<path d="M${x},${H} L${f(x + between(-2, 2))},${f(top)} L${f(x + bw + between(-2, 2))},${f(top + between(-5, 5))} L${x + bw},${H} Z" fill="${i % 3 === 1 ? S.b : S.a}"/>`; })]; },
+];
+const art = pick(kinds)().join('');
+---
+
+{coded && <canvas class="art art--live" data-art={id} aria-hidden="true"></canvas>}
+{img ? (
+  <img class="art dif" src={img} alt="" width="1200" height="675" loading="lazy" decoding="async" />
+) : (
+  <svg class="art" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width={W} height={H} fill={S.bg} /><Fragment set:html={art} /></svg>
+)}

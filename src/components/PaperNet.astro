@@ -1,0 +1,92 @@
+---
+// The papers as a 3D neural network (drawing and interaction: src/scripts/papernet.ts).
+// Neuron = paper, layer = year, link = shared co-authors, size = citations (content/citations.json,
+// refreshed with tools/fetch-citations.py). Colour = research line: the curated lists in
+// content/projects.yaml first, otherwise keywords in the title.
+import { href, type Lang } from '../i18n';
+import { getPublications, getProjects, pubLink } from '../data';
+import cites from '../../content/citations.json';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const he = lang === 'he';
+const T = he
+  ? { kicker: 'כל המחקר במבט אחד', title: 'רשת המאמרים', lead: 'כך נראה המחקר שלי כרשת נוירונים. כל נוירון הוא מאמר, כל שכבה היא שנה, וקשר מחבר מאמרים שנכתבו עם אותם שותפים. האותות זורמים מהמאמרים הישנים אל החדשים.', key: 'נוירון = מאמר · שכבה = שנה · קשר = מחברים משותפים · גודל = ציטוטים · טבעת ריקה = פרה־פרינט', drag: 'גררו כדי לסובב. רחפו או הקישו על נוירון כדי לקרוא, ולחצו כדי לפתוח את המאמר.', open: 'פתיחת המאמר ↗', all: 'לרשימה המלאה', cites: 'ציטוטים', preprint: 'פרה־פרינט', src: 'ציטוטים לפי OpenAlex', neurons: 'נוירונים', layers: 'שכבות', links: 'קשרים', other: 'נושאים נוספים' }
+  : { kicker: 'All the research at a glance', title: 'The paper network', lead: 'My research drawn as a neural network. Every neuron is a paper, every layer is a year, and a link joins papers written with the same collaborators. Signals flow from the older papers to the newer ones.', key: 'neuron = paper · layer = year · link = shared co-authors · size = citations · hollow ring = preprint', drag: 'Drag to turn it. Hover or tap a neuron to read it, click to open the paper.', open: 'Open the paper ↗', all: 'Full list', cites: 'citations', preprint: 'preprint', src: 'Citations from OpenAlex', neurons: 'neurons', layers: 'layers', links: 'links', other: 'Other topics' };
+
+const pubs = (await getPublications()).slice().sort((a, b) => a.data.year - b.data.year || a.id.localeCompare(b.id, 'en', { numeric: true }));
+const projects = await getProjects();
+const short: Record<string, [string, string]> = { emotion: ['רגש', 'Emotion'], clinical: ['שיפוט קליני', 'Clinical judgment'], 'artificial-third': ['השלישי המלאכותי', 'The Artificial Third'], simulators: ['סימולטורים', 'Simulators'], dafni: ['סיקור אובדנות', 'Suicide reporting'], agents: ['סוכנים ובטיחות', 'Agents and safety'] };
+const colors = ['#b5714f', '#1d3d32', '#b0926f', '#5f8a76', '#7a3f26', '#d0b089', '#a3b0a8'];
+const lineIds = [...projects.map((p) => p.id), 'other'];
+for (const p of projects) if (!short[p.id]) throw new Error(`PaperNet: add a short label for research line "${p.id}"`);
+const lines = lineIds.map((id, i) => ({ label: id === 'other' ? T.other : short[id][he ? 0 : 1], color: colors[i % colors.length] }));
+
+const curated = new Map<string, string>();
+for (const p of projects) for (const id of p.data.pubs) curated.set(id, p.id);
+const rules: [string, RegExp][] = [
+  ['agents', /agent|obedien|milgram|harm-enabling|persona|self-guidance|reasoning|tokens|narratives|judicial/i],
+  ['dafni', /media coverage|news|press|reporting|who guidelines/i],
+  ['simulators', /simulat|training|brave|pitch|bad news|practice of/i],
+  ['clinical', /suicid|risk|depress|prognos|diagnos|schizophren|psychiatr|ptsd|trauma|clinical/i],
+  ['emotion', /emotion|mentaliz|mindreading|empath|body language|facial|vocal/i],
+  ['artificial-third', /artificial third|therap|relation|anthropomorph|alliance|attachment|recognition|sycophan|pluralis|cultic|pleasing/i],
+];
+const lineOf = (id: string, title: string) => lineIds.indexOf(curated.get(id) ?? rules.find(([, re]) => re.test(title))?.[0] ?? 'other');
+const names = (a: string) => new Set((a.replace(/-/g, ' ').match(/[A-ZÀ-ɏ][a-zÀ-ɏ'’]{2,}/g) ?? []).map((x) => x.toLowerCase()).filter((x) => x !== 'elyoseph'));
+const shortAuthors = (a: string) => { const parts = a.split(/,\s*(?:&\s*)?(?=[A-Z][a-z]{2,}|[A-Z]{1,2}\.\s?[A-Z][a-z])/); return parts.length > 4 ? parts.slice(0, 3).join(', ') + ' et al.' : a; };
+
+const years = [...new Set(pubs.map((p) => p.data.year))];
+const counts = (cites as { counts: Record<string, number>; updated: string }).counts;
+const perLayer = years.map((y) => pubs.filter((p) => p.data.year === y));
+const radii = perLayer.map((l) => 0.13 + 0.5 * Math.sqrt(l.length / 37));
+const nodes = pubs.map((p) => ({ id: p.id, t: p.data.title, y: p.data.year, v: p.data.venue ?? '', a: shortAuthors(p.data.authors), l: lineOf(p.id, p.data.title), c: counts[p.id] ?? -1, u: pubLink(p.data) ?? '', k: p.data.type, p: [0, 0, 0], li: years.indexOf(p.data.year), who: names(p.data.authors) }));
+// place each year's papers on a disc: sunflower spiral, papers of one research line share a wedge
+perLayer.forEach((layer, li) => {
+  const n = layer.length;
+  const spots = Array.from({ length: n }, (_, k) => { const r = Math.sqrt((k + 0.5) / n) * radii[li], a = k * 2.39996; return [r * Math.cos(a), r * Math.sin(a)]; }).sort((a, b) => Math.atan2(a[1], a[0]) - Math.atan2(b[1], b[0]));
+  const mine = nodes.filter((x) => x.li === li).sort((a, b) => a.l - b.l);
+  mine.forEach((node, k) => { node.p = [years.length > 1 ? -1 + (2 * li) / (years.length - 1) : 0, +spots[k][0].toFixed(3), +spots[k][1].toFixed(3)]; });
+});
+// links: each paper joins up to three earlier papers (same year or the two before) that share the most co-authors
+const edges: number[][] = [];
+nodes.forEach((b, j) => {
+  const cands = nodes.map((a, i) => ({ i, w: i < j && b.y - a.y <= 2 ? [...a.who].filter((x) => b.who.has(x)).length : 0, gap: b.y - a.y })).filter((c) => c.w > 0).sort((x, y) => y.w - x.w || x.gap - y.gap).slice(0, 3);
+  for (const c of cands) edges.push([c.i, j, Math.min(4, c.w)]);
+});
+const payload = { nodes: nodes.map(({ who, id, ...rest }) => rest), edges, years, radii: radii.map((r) => +r.toFixed(3)), lines, text: { cites: T.cites, preprint: T.preprint } };
+const updated = (cites as { updated: string }).updated.slice(0, 7).split('-').reverse().join('.');
+---
+
+<section class="pnet band" data-shape="rest">
+  <div class="wrap pnet__head">
+    <div data-reveal>
+      <span class="kicker">{T.kicker}</span>
+      <h2 class="sec__title">{T.title}</h2>
+    </div>
+    <p class="lead" data-reveal="1">{T.lead}</p>
+  </div>
+  <div class="pnet__stage">
+    <canvas aria-label={`${T.title}: ${nodes.length} ${T.neurons}, ${years.length} ${T.layers}`} role="img"></canvas>
+    <div class="pnet__tip" hidden>
+      <span class="pnet__tip-meta" dir="auto"></span>
+      <strong class="pnet__tip-title" dir="ltr"></strong>
+      <span class="pnet__tip-au" dir="ltr"></span>
+      <a target="_blank" rel="noopener">{T.open}</a>
+    </div>
+    <p class="pnet__count" dir="ltr"><b>{nodes.length}</b> {T.neurons} · <b>{years.length}</b> {T.layers} · <b>{edges.length}</b> {T.links}</p>
+  </div>
+  <div class="wrap pnet__foot">
+    <div class="chips" role="group">
+      {lines.map((l, i) => nodes.some((n) => n.l === i) && <button class="chip pnet__chip" type="button" data-line={i} aria-pressed="false" style={`--c:${l.color}`}><i></i>{l.label} <small>{nodes.filter((n) => n.l === i).length}</small></button>)}
+    </div>
+    <p class="pnet__key">{T.key} · {T.src}, {updated}. {T.drag}</p>
+    <a class="link-arrow" href={href(lang, 'publications/')}>{T.all} <span class="arr" aria-hidden="true">{he ? '←' : '→'}</span></a>
+  </div>
+  <script type="application/json" set:html={JSON.stringify(payload)} />
+</section>
+
+<script>
+  import { startPaperNet } from '../scripts/papernet.ts';
+  document.querySelectorAll<HTMLElement>('.pnet').forEach(startPaperNet);
+</script>

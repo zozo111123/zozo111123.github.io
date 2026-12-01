@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import Split from '../Split.astro';
+import SongCard from '../SongCard.astro';
+import { t, type Lang } from '../../i18n';
+import { getSongs } from '../../data';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t[lang];
+const songs = await getSongs();
+---
+
+<Base lang={lang} page="songs/" title={s.songsTitle}>
+  <section class="phead" data-shape="wave" data-shape-at="end" data-shape-size="0.8">
+    <div class="wrap">
+      <span class="kicker">{s.songsKicker}</span>
+      <h1 class="phead__title"><Split text={s.songsTitle} base={100} /></h1>
+      <p class="lead">{s.songsIntro}</p>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:20px" data-shape="wave" data-shape-at="center" data-shape-size="1.25">
+    <div class="wrap songs">
+      {songs.map((song, i) => <div data-reveal={i % 2}><SongCard lang={lang} song={song} /></div>)}
+    </div>
+  </section>
+</Base>

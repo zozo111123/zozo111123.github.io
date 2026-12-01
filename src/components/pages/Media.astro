@@ -1,0 +1,70 @@
+---
+import Base from '../../layouts/Base.astro';
+import MediaCard from '../MediaCard.astro';
+import VideoTheater from '../VideoTheater.astro';
+import Split from '../Split.astro';
+import Marquee from '../Marquee.astro';
+import { t, type Lang } from '../../i18n';
+import { getMedia } from '../../data';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t[lang];
+
+const media = await getMedia();
+const kinds = ['all', ...new Set(media.map((m) => m.data.kind))];
+const outlets = [...new Set(media.map((m) => m.data.outlet.split(' · ')[0]))];
+const label = (k: string) => (s.kinds as Record<string, string>)[k] ?? k;
+---
+
+<Base lang={lang} page="media/" title={s.mediaTitle}>
+  <section class="phead" data-shape="rings" data-shape-at="end" data-shape-size="0.8">
+    <div class="wrap">
+      <span class="kicker">{media.length > 0 ? `${media.length} · ${s.mediaTitle}` : s.mediaTitle}</span>
+      <h1 class="phead__title"><Split text={s.mediaTitle} base={100} /></h1>
+      <p class="lead">{s.mediaIntro}</p>
+    </div>
+  </section>
+
+  <VideoTheater lang={lang} max={14} />
+
+  {media.length > 0 && outlets.length > 2 && <Marquee items={outlets} variant="marquee--camel" speed={60} />}
+
+  <section class="sec" style="padding-top:40px">
+    <div class="wrap">
+      {media.length === 0 ? (
+        <div class="soon" data-reveal>
+          <div class="soon__big" aria-hidden="true">{lang === 'he' ? 'בקרוב' : 'Soon'}</div>
+          <p class="empty-note">{s.mediaEmpty}</p>
+        </div>
+      ) : (
+        <>
+          {kinds.length > 2 && (
+            <div class="chips" role="group" style="margin-bottom:34px">
+              {kinds.map((k, i) => (
+                <button class="chip" type="button" data-kind-filter={k} aria-pressed={i === 0 ? 'true' : 'false'}>
+                  {label(k)} <small>{k === 'all' ? media.length : media.filter((m) => m.data.kind === k).length}</small>
+                </button>
+              ))}
+            </div>
+          )}
+          <div class="grid-cards">
+            {media.map((m, i) => <div data-reveal={i % 3} data-kind={m.data.kind}><MediaCard lang={lang} item={m} /></div>)}
+          </div>
+        </>
+      )}
+    </div>
+  </section>
+
+  <script>
+    const chips = [...document.querySelectorAll<HTMLButtonElement>('.chip[data-kind-filter]')];
+    const cards = [...document.querySelectorAll<HTMLElement>('.grid-cards > [data-kind]')];
+    for (const c of chips) {
+      c.addEventListener('click', () => {
+        const k = c.dataset.kindFilter;
+        for (const o of chips) o.setAttribute('aria-pressed', String(o === c));
+        for (const el of cards) el.hidden = k !== 'all' && el.dataset.kind !== k;
+      });
+    }
+  </script>
+</Base>

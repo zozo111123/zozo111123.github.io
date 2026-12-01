@@ -1,0 +1,150 @@
+---
+import Base from '../../layouts/Base.astro';
+import PubItem from '../PubItem.astro';
+import PaperNet from '../PaperNet.astro';
+import Split from '../Split.astro';
+import { t, type Lang } from '../../i18n';
+import { getPublications } from '../../data';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t[lang];
+
+const pubs = await getPublications();
+const numOf = new Map(pubs.map((p, i) => [p.id, pubs.length - i]));
+const pre = pubs.filter((p) => p.data.type === 'preprint');
+const done = pubs.filter((p) => p.data.type !== 'preprint');
+const years = [...new Set(done.map((p) => p.data.year))];
+
+// Pulse chart: every year in range, stacked by type
+const ys = pubs.map((p) => p.data.year);
+const range = Array.from({ length: Math.max(...ys) - Math.min(...ys) + 1 }, (_, i) => Math.min(...ys) + i);
+const types = ['journal', 'proceedings', 'preprint'] as const;
+const perYear = range.map((y) => {
+  const inY = pubs.filter((p) => p.data.year === y);
+  return { y, total: inY.length, by: types.map((tp) => [tp, inY.filter((p) => p.data.type === tp).length] as const) };
+});
+const maxN = Math.max(...perYear.map((x) => x.total));
+
+const countOf = (k: string) =>
+  k === 'all' ? pubs.length : k === 'he' ? pubs.filter((p) => p.data.lang === 'he').length : pubs.filter((p) => p.data.type === k).length;
+const filters = (['all', 'journal', 'proceedings', 'preprint', 'he'] as const).filter((k) => countOf(k) > 0);
+---
+
+<Base lang={lang} page="publications/" title={s.pubsTitle}>
+  <section class="phead" data-shape="galaxy" data-shape-at="end" data-shape-size="0.8">
+    <div class="wrap">
+      <span class="kicker">{s.pulseTitle}</span>
+      <h1 class="phead__title"><Split text={s.pubsTitle} base={100} /></h1>
+      <p class="phead__count"><b data-count={pubs.length}>{pubs.length}</b> · {s.filters.journal} {countOf('journal')} · {s.filters.proceedings} {countOf('proceedings')} · {s.filters.preprint} {countOf('preprint')}</p>
+      <p class="lead">{s.pubsIntro}</p>
+
+      <div data-reveal style="margin-top:40px">
+        <div class="pulse" role="group" aria-label={s.perYear}>
+          {perYear.map((x, i) => (
+            <button class="bar" type="button" data-year={x.y} aria-pressed="false" style={`--h:${(x.total / maxN).toFixed(3)};--i:${i}`} aria-label={`${x.y}: ${x.total}`} disabled={x.total === 0}>
+              <span class="bar__n">{x.total || ''}</span>
+              <span class="bar__stack">
+                {x.by.map(([tp, n]) => n > 0 && <span class={`bar__seg--${tp}`} style={`flex:${n}`}></span>)}
+              </span>
+            </button>
+          ))}
+        </div>
+        <div class="bar-years" aria-hidden="true">{perYear.map((x) => <span>{String(x.y).slice(2)}'</span>)}</div>
+        <div class="legend">
+          <span><i style="background:var(--green)"></i>{s.filters.journal}</span>
+          <span><i style="background:var(--camel)"></i>{s.filters.proceedings}</span>
+          <span><i style="background:var(--clay)"></i>{s.filters.preprint}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <PaperNet lang={lang} />
+
+
+  <section class="sec" style="padding-top:30px" data-shape="rest" data-shape-at="center" data-shape-size="1.7">
+    <div class="wrap">
+      <div class="toolbar">
+        <input class="search" type="search" placeholder={s.search} aria-label={s.search} id="pub-search" />
+        <div class="chips" role="group">
+          {filters.map((key, i) => (
+            <button class="chip" type="button" data-filter={key} aria-pressed={i === 0 ? 'true' : 'false'}>
+              {s.filters[key]} <small>{countOf(key)}</small>
+            </button>
+          ))}
+          <button class="chip" type="button" id="year-clear" hidden>✕ <span id="year-label"></span></button>
+        </div>
+        <span class="count" id="pub-count" data-template={s.countTemplate}></span>
+      </div>
+
+      {pre.length > 0 && (
+        <div class="ygroup" data-group>
+          <div class="ygroup__label ygroup__label--pre">{s.preprintsTitle}<small>{pre.length}</small></div>
+          <ul class="plist">
+            {pre.map((p) => <PubItem lang={lang} pub={p} num={numOf.get(p.id)} />)}
+          </ul>
+        </div>
+      )}
+
+      {years.map((y) => (
+        <div class="ygroup" data-group>
+          <div class="ygroup__label">{y}<small>{done.filter((p) => p.data.year === y).length} · {s.pubsTitle}</small></div>
+          <ul class="plist">
+            {done.filter((p) => p.data.year === y).map((p) => <PubItem lang={lang} pub={p} num={numOf.get(p.id)} />)}
+          </ul>
+        </div>
+      ))}
+      <p class="empty-note" id="pub-empty" hidden>{s.noResults}</p>
+    </div>
+  </section>
+
+  <script>
+    const search = document.getElementById('pub-search') as HTMLInputElement;
+    const chips = [...document.querySelectorAll<HTMLButtonElement>('.chip[data-filter]')];
+    const bars = [...document.querySelectorAll<HTMLButtonElement>('.bar')];
+    const items = [...document.querySelectorAll<HTMLElement>('.pub[data-type]')];
+    const groups = [...document.querySelectorAll<HTMLElement>('[data-group]')];
+    const count = document.getElementById('pub-count')!;
+    const empty = document.getElementById('pub-empty')!;
+    const yearClear = document.getElementById('year-clear')!;
+    const yearLabel = document.getElementById('year-label')!;
+    let filter = 'all';
+    let year = '';
+
+    function apply() {
+      const q = search.value.trim().toLowerCase();
+      let shown = 0;
+      for (const el of items) {
+        const okFilter = filter === 'all' || (filter === 'he' ? el.dataset.lang === 'he' : el.dataset.type === filter);
+        const ok = okFilter && (!year || el.dataset.year === year) && (!q || el.dataset.text!.includes(q));
+        el.hidden = !ok;
+        if (ok) shown++;
+      }
+      for (const g of groups) g.hidden = !g.querySelector('.pub:not([hidden])');
+      count.textContent = count.dataset.template!.replace('{n}', String(shown));
+      empty.hidden = shown > 0;
+      yearClear.hidden = !year;
+      yearLabel.textContent = year;
+      for (const b of bars) b.setAttribute('aria-pressed', String(b.dataset.year === year));
+    }
+
+    for (const c of chips) {
+      c.addEventListener('click', () => {
+        filter = c.dataset.filter!;
+        for (const o of chips) o.setAttribute('aria-pressed', String(o === c));
+        apply();
+      });
+    }
+    for (const b of bars) {
+      b.addEventListener('click', () => {
+        year = year === b.dataset.year ? '' : b.dataset.year!;
+        apply();
+        document.querySelector('.toolbar')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
+    yearClear.addEventListener('click', () => { year = ''; apply(); });
+    search.addEventListener('input', apply);
+    apply();
+  </script>
+</Base>

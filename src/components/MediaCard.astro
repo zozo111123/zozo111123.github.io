@@ -1,0 +1,42 @@
+---
+import KindIcon from './KindIcon.astro';
+import { t, type Lang } from '../i18n';
+import { fmtDate } from '../data';
+
+interface Props {
+  lang: Lang;
+  item: { id: string; data: { date: string; title: string; outlet: string; url: string; kind: string; lang: string; summary?: string; image?: string } };
+}
+const { lang, item } = Astro.props;
+const m = item.data;
+const s = t[lang];
+const kindLabel = (s.kinds as Record<string, string>)[m.kind] ?? m.kind;
+// YouTube links get their real thumbnail when no image was supplied
+const yt = m.url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([\w-]{11})/);
+const img = m.image ?? (yt ? `https://i.ytimg.com/vi/${yt[1]}/hqdefault.jpg` : undefined);
+const tone = { article: 'var(--green)', podcast: 'var(--clay)', video: 'var(--ink)', tv: 'var(--green-2)', radio: 'var(--kraft)', interview: 'var(--green-3)', post: 'var(--camel)' }[m.kind] ?? 'var(--green)';
+---
+
+<a class="bcard" href={m.url} data-kind={m.kind} data-tilt="6" target="_blank" rel="noopener">
+  <div class="mcard__img" style={`background:${tone}`}>
+    {img ? (
+      <img class="dif" src={img} alt="" loading="lazy" decoding="async" />
+    ) : (
+      <div class="mcard__ph">
+        <KindIcon kind={m.kind} />
+        <span>{kindLabel}</span>
+      </div>
+    )}
+  </div>
+  <div class="mcard__body">
+    <div class="mcard__meta">
+      <span class="mcard__outlet" dir="auto">{m.outlet}</span>
+      <span>·</span>
+      <span>{fmtDate(m.date)}</span>
+      <span class="chip chip--ghost" style="padding:1px 8px">{kindLabel}</span>
+    </div>
+    <h3 class="mcard__title" dir={m.lang === 'he' ? 'rtl' : 'ltr'} lang={m.lang}>{m.title}</h3>
+    {m.summary && <p class="mcard__sum" dir="auto">{m.summary}</p>}
+    <span class="mcard__go">{s.open} <span aria-hidden="true">↗</span></span>
+  </div>
+</a>

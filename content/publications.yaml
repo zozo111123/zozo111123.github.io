@@ -1,0 +1,853 @@
+# Publications. One entry per item; newest first is handled by the site.
+# type: journal | proceedings (conference papers and abstracts) | preprint (public preprint, not yet published).
+# status: "Accepted" for papers accepted but not yet out. lang: he for Hebrew-language papers.
+# Manuscripts under review are NOT listed here (this repo is public); add them once a preprint or the paper is out.
+# To add a paper: copy an entry, give it a new unique id, fill the fields.
+
+- id: "j1"
+  type: "journal"
+  year: 2020
+  title: "Selective Procedural Memory Impairment but Preserved Declarative Memory in Spinocerebellar Ataxia Type 3"
+  authors: "Z. Elyoseph, M. Mintz, E. Vakil, R. Zaltzman, CR. Gordon"
+  venue: "The Cerebellum"
+  doi: "10.1007/s12311-019-01101-w"
+
+- id: "j2"
+  type: "journal"
+  year: 2020
+  title: "College students with ADHD and their reasons for becoming teachers despite negative childhood experiences"
+  authors: "I. Levkovich, Z. Elyoseph"
+  venue: "Asia-Pacific Journal of Teacher Education"
+  doi: "10.1080/1359866x.2020.1789912"
+
+- id: "j3"
+  type: "journal"
+  year: 2020
+  title: "Trehalose in Machado-Joseph Disease: Safety, Tolerability, and Efficacy"
+  authors: "R. Zaltzman, Z. Elyoseph, N. Lev, CR. Gordon"
+  venue: "The Cerebellum"
+  doi: "10.1007/s12311-020-01150-6"
+
+- id: "j4"
+  type: "journal"
+  year: 2021
+  title: "Angular vestibulo ocular reflex loss with preserved saccular function in Machado-Joseph disease"
+  authors: "D. Geisinger, Z. Elyoseph, R. Zaltzman, M. Mintz, CR. Gordon"
+  venue: "Journal of the Neurological Sciences"
+  doi: "10.1016/j.jns.2021.117393"
+
+- id: "j5"
+  type: "journal"
+  year: 2021
+  title: "“I Don’t Know What to Say”: Teachers’ Perspectives on Supporting Bereaved Students After the Death of a Parent"
+  authors: "I. Levkovich, Z. Elyoseph"
+  venue: "OMEGA - Journal of Death and Dying"
+  doi: "10.1177/0030222821993624"
+
+- id: "j6"
+  type: "journal"
+  year: 2022
+  title: "Slower velocity perception with stronger optokinetic nystagmus: A paradoxical perception in virtual reality"
+  authors: "D. Geisinger, K. Engelberg, H. Suarez, Z. Elyoseph and CR. Gordon, AZ. Zivotofsky"
+  venue: "Journal of the Neurological Sciences"
+  doi: "10.1016/j.jns.2022.120384"
+
+- id: "j7"
+  type: "journal"
+  year: 2023
+  title: "How vestibular dysfunction transforms into symptoms of depersonalization and derealization?"
+  authors: "Z. Elyoseph, D. Geisinger, R. Zaltzman, C.R. Gordon, M. Mintz"
+  venue: "Journal of the Neurological Sciences"
+  doi: "10.1016/j.jns.2022.120530"
+
+- id: "j8"
+  type: "journal"
+  year: 2023
+  title: "“I Don’t Know How You Feel and How I Feel About That”: Mentalizing Impairments in Machado-Joseph Disease"
+  authors: "Z. Elyoseph, D. Geisinger, E. Nave-Aival, R. Zaltzman, C.R. Gordon"
+  venue: "The Cerebellum"
+  doi: "10.1007/s12311-023-01536-2"
+
+- id: "j9"
+  type: "journal"
+  year: 2023
+  title: "The overarching effects of vestibular deficit: Imbalance, anxiety, and spatial disorientation"
+  authors: "Z. Elyoseph, D. Geisinger, R. Zaltzman, T. Gur Hartman, C.R. Gordon, M. Mintz"
+  venue: "Journal of the Neurological Sciences"
+  doi: "10.1016/j.jns.2023.120723"
+
+- id: "j10"
+  type: "journal"
+  year: 2023
+  title: "Horizontal Vestibulo-Ocular Reflex Deficit as a Biomarker for Clinical Disease Onset, Severity, and Progression of Machado-Joseph Disease"
+  authors: "Z. Elyoseph, D. Geisinger, R. Zaltzman, M. Mintz, C.R. Gordon"
+  venue: "The Cerebellum"
+  doi: "10.1007/s12311-023-01552-2"
+
+- id: "j11"
+  type: "journal"
+  year: 2023
+  title: "ChatGPT outperforms humans in emotional awareness evaluations"
+  authors: "Z. Elyoseph, D. Hadar-Shoval, K. Asraf, & M, Lvovsky"
+  venue: "Frontiers in Psychology"
+  doi: "10.3389/fpsyg.2023.1199058"
+
+- id: "j12"
+  type: "journal"
+  year: 2023
+  title: "Beyond human expertise: the promise and limitations of ChatGPT in suicide risk assessment"
+  authors: "Z. Elyoseph, I. Levkovich"
+  venue: "Frontiers in Psychiatry"
+  doi: "10.3389/fpsyt.2023.1213141"
+
+- id: "j13"
+  type: "journal"
+  year: 2024
+  title: "The vestibular symptomatology of Machado-Joseph Disease"
+  authors: "Z. Elyoseph, D. Geisinger, R. Zaltzman, M. Mintz, C.R. Gordon"
+  venue: "Journal of Vestibular Research"
+  doi: "10.3233/ves-230038"
+
+- id: "j14"
+  type: "journal"
+  year: 2023
+  title: "Identifying depression and its determinants upon initiating treatment: ChatGPT versus primary care physicians"
+  authors: "I. Levkovich,Z. Elyoseph"
+  venue: "Family Medicine and Community Health"
+  doi: "10.1136/fmch-2023-002391"
+
+- id: "j15"
+  type: "journal"
+  year: 2023
+  title: "The plasticity of ChatGPT’s mentalizing abilities: personalization for personality structures"
+  authors: "D. Hadar-Shoval, Z. Elyoseph, & M, Lvovsky"
+  venue: "Frontiers in Psychiatry"
+  doi: "10.3389/fpsyt.2023.1234397"
+
+- id: "j16"
+  type: "journal"
+  year: 2023
+  title: "The Artificial Third: Utilizing ChatGPT in Mental Health"
+  authors: "A. Tal, Z. Elyoseph, Y. Haber, T. Angert, T. Gur, T. Simon, O. Asman"
+  venue: "The American Journal of Bioethics"
+  doi: "10.1080/15265161.2023.2250297"
+
+- id: "j17"
+  type: "journal"
+  year: 2023
+  title: "Suicide Risk Assessments Through the Eyes of ChatGPT-3.5 Versus ChatGPT-4: Vignette Study"
+  authors: "I. Levkovich, Z. Elyoseph"
+  venue: "JMIR Mental Health"
+  doi: "10.2196/51232"
+
+- id: "j18"
+  type: "journal"
+  year: 2023
+  title: "A novel intervention for treating adults with ADHD using peripheral visual stimulation"
+  authors: "Y. Richter, CR. Gordon, G. Vainstein, C. Bublil-Mor, D. Geisinger, N. Meital Kfir, Z. Elyoseph"
+  venue: "Frontiers in Psychiatry"
+  doi: "10.3389/fpsyt.2023.1280440"
+
+- id: "j19"
+  type: "journal"
+  year: 2024
+  title: "Exploring Post-Traumatic Growth Among Young Adults Coping With Parental Loss: The Role of Resilience and of Willingness to Seek Psychological Help"
+  authors: "Z. Elyoseph, Y. Levi-Belz, Y. Shimoni, I. Levkovich"
+  venue: "OMEGA - Journal of Death and Dying"
+  doi: "10.1177/00302228241254559"
+
+- id: "j20"
+  type: "journal"
+  year: 2024
+  title: "Beyond the Surface: Teachers’ Perceptions and Experiences in Cases of Non-Suicidal Self-Injury Among High School Students"
+  authors: "Z. Elyoseph, I. Levkovich"
+  venue: "OMEGA - Journal of Death and Dying"
+  doi: "10.1177/00302228231223275"
+
+- id: "j21"
+  type: "journal"
+  year: 2024
+  title: "Capacity of Generative AI to Interpret Human Emotions From Visual and Textual Data: Pilot Evaluation Study"
+  authors: "Z. Elyoseph, E. Refoua, M, Lvovsky, K. Asraf, Y. Shimoni, D. Hadar-Shoval"
+  venue: "JMIR Mental Health"
+  doi: "10.2196/54369"
+
+- id: "j22"
+  type: "journal"
+  year: 2024
+  title: "Assessing prognosis in depression: comparing perspectives of AI models, mental health professionals and the general public"
+  authors: "Z. Elyoseph, I. Levkovich, S. Shinan-Altman"
+  venue: "Family Medicine and Community Health"
+  doi: "10.1136/fmch-2023-002583"
+
+- id: "j23"
+  type: "journal"
+  year: 2024
+  title: "Assessing the Alignment of Large Language Models With Human Values for Mental Health Integration: Cross-Sectional Study Using Schwartz’s Theory of Basic Values"
+  authors: "D. Hadar-Shoval, K, Asraf, Y. Mizrachi, Y. Haber, Z. Elyoseph"
+  venue: "JMIR Mental Health"
+  doi: "10.2196/55988"
+
+- id: "j24"
+  type: "journal"
+  year: 2024
+  title: "Beyond Personhood: Ethical Paradigms in the Generative Artificial Intelligence Era"
+  authors: "Z. Elyoseph, D. Hadar-Shoval, I. Levkovich"
+  venue: "The American Journal of Bioethics"
+  doi: "10.1080/15265161.2023.2278546"
+
+- id: "j25"
+  type: "journal"
+  year: 2024
+  title: "An Ethical Perspective on the Democratization of Mental Health With Generative AI"
+  authors: "Elyoseph Z., Gur T, Haber Y., Simon T., Angert T., Navon Y., Tal A, Asman O."
+  venue: "JMIR Mental Health"
+  doi: "10.2196/58011"
+
+- id: "j26"
+  type: "journal"
+  year: 2024
+  title: "Mental health volunteers after the Oct 7 Gaza border crisis in Israel: silent warriors"
+  authors: "Z. Elyoseph, D. Hadar-Shoval, T. Angert, N. Yitshaki, E. Hol, O. Asman, I. Levkovich"
+  venue: "The Lancet Psychiatry"
+  doi: "10.1016/s2215-0366(23)00369-3"
+
+- id: "j27"
+  type: "journal"
+  year: 2024
+  title: "Comparing the Perspectives of Generative AI, Mental Health Experts, and the General Public on Schizophrenia Recovery: Case Vignette Study"
+  authors: "Z. Elyoseph, I. Levkovich"
+  venue: "JMIR Mental Health"
+  doi: "10.2196/53043"
+
+- id: "j28"
+  type: "journal"
+  year: 2024
+  title: "Bilateral vestibulopathy as the initial presentation of CANVAS"
+  authors: "C.R. Gordon, R. Zaltzman, D. Geisinger, Z. Elyoseph, Y. Gimmon"
+  venue: "Journal of the Neurological Sciences"
+  doi: "10.1016/j.jns.2024.122990"
+
+- id: "j29"
+  type: "journal"
+  year: 2024
+  title: "Functional impact of bilateral vestibular loss and the unexplained complaint of oscillopsia"
+  authors: "D. Geisinger, Z. Elyoseph, R. Zaltzman, M. Mintz, CR. Gordon"
+  venue: "Frontiers in Neurology"
+  doi: "10.3389/fneur.2024.1365369"
+
+- id: "j30"
+  type: "journal"
+  year: 2024
+  title: "The Artificial Third: A Broad View of the Effects of Introducing Generative Artificial Intelligence on Psychotherapy"
+  authors: "Y. Haber, I. Levkovich, D. Hadar-Shoval, Z. Elyoseph"
+  venue: "JMIR Mental Health"
+  doi: "10.2196/54781"
+
+- id: "j31"
+  type: "journal"
+  year: 2024
+  title: "The impact of history of depression and access to weapons on suicide risk assessment: a comparison of ChatGPT-3.5 and ChatGPT-4"
+  authors: "S. Shinan-Altman, Z. Elyoseph, I. Levkovich"
+  venue: "PeerJ"
+  doi: "10.7717/peerj.17468"
+
+- id: "j32"
+  type: "journal"
+  year: 2024
+  title: "Consequences of vestibular hypofunction in children with ADHD/DCD"
+  authors: "T. Gur Hartman, R. Tarrasch, A. Zerem; R. Sokol-Novinsky, Z. Elyoseph, T. Lerman- Sagie; M. Mintz"
+  venue: "European Journal of Paediatric Neurology"
+  doi: "10.1016/j.ejpn.2024.06.008"
+
+- id: "j33"
+  type: "journal"
+  year: 2024
+  title: "Integrating Previous Suicide Attempts, Gender, and Age Into Suicide Risk Assessment Using Advanced Artificial Intelligence Models"
+  authors: "S. Shinan-Altman, Z. Elyoseph, I. Levkovich"
+  venue: "The Journal of Clinical Psychiatry"
+  doi: "10.4088/jcp.24m15365"
+
+- id: "j34"
+  type: "journal"
+  year: 2024
+  title: "Breaking Bad News: A Case Study of Social Workers Communicating Bereavement and Distressing News in the Aftermath of Hamas Attack in Israel"
+  authors: "S. Awwad-Tabry, I. Levkovich, Z. Elyoseph"
+  venue: "Psychology"
+  doi: "10.4236/psych.2024.156054"
+
+- id: "j35"
+  type: "journal"
+  year: 2024
+  title: "“Every Day Is Like Hell”: Civilian Abductees Released from Captivity in Gaza"
+  authors: "I. Levkovich, S. Shinan-Altman, Z. Elyoseph"
+  venue: "Journal of Loss and Trauma"
+  doi: "10.1080/15325024.2024.2400122"
+
+- id: "j36"
+  type: "journal"
+  year: 2024
+  title: "Can large language models be sensitive to culture suicide risk assessment?"
+  authors: "I. Levkovich, S. Shinan-Altman, Z. Elyoseph"
+  venue: "Journal of Cultural Cognitive Science"
+  doi: "10.1007/s41809-024-00151-9"
+
+- id: "j37"
+  type: "journal"
+  year: 2024
+  title: "Embedded values-like shape ethical reasoning of large language models on primary care ethical dilemmas"
+  authors: "D. Hadar-Shoval, K. Asraf, S. Shinan-Altman, Z. Elyoseph, I. Levkovich"
+  venue: "Heliyon"
+  doi: "10.1016/j.heliyon.2024.e38056"
+
+- id: "j38"
+  type: "journal"
+  year: 2024
+  title: "Large language models outperform general practitioners in identifying complex cases of childhood anxiety"
+  authors: "I. Levkovich, E. Rabin, M. Brann, Z. Elyoseph"
+  venue: "Digital Health"
+  doi: "10.1177/20552076241294182"
+
+- id: "j39"
+  type: "journal"
+  year: 2025
+  title: "Transforming Perceptions: Exploring the Multifaceted Potential of Generative AI for People With Cognitive Disabilities"
+  authors: "D. Hadar-Shoval, Y. Haber, A. Tal, T. Simon, T. Elyoseph, Z. Elyoseph"
+  venue: "JMIR Neurotechnology"
+  doi: "10.2196/64182"
+
+- id: "j40"
+  type: "journal"
+  year: 2025
+  title: "The promise and pitfalls of generative AI"
+  authors: "M, Choudhury, Z. Elyoseph, N. Fast, D. C. Ong, E. Nsoesie, E. Pavlick"
+  venue: "Nature Reviews Psychology"
+  doi: "10.1038/s44159-024-00388-z"
+
+- id: "j41"
+  type: "journal"
+  year: 2025
+  title: "The Feasibility of Large Language Models in Verbal Comprehension Assessment: Mixed Methods Feasibility Study"
+  authors: "D. Hadar-Shoval, M. Lvovsky, K. Asraf, Y. Shimoni, Z. Elyoseph"
+  venue: "JMIR Formative Research"
+  doi: "10.2196/68347"
+
+- id: "j42"
+  type: "journal"
+  year: 2025
+  title: "The externalization of internal experiences in psychotherapy through generative artificial intelligence: a theoretical, clinical, and ethical analysis"
+  authors: "Y. Haber, D. Hadar-Shoval, I. Levkovich, D. Yinon, K. Gigi, O. Pen, T. Angert, Z. Elyoseph"
+  venue: "Frontiers in Digital Health"
+  doi: "10.3389/fdgth.2025.1512273"
+
+- id: "j43"
+  type: "journal"
+  year: 2025
+  title: "Attributional patterns toward students with and without learning disabilities: Artificial intelligence models vs. trainee teachers"
+  authors: "I. Levkovich, E. Rabin, R. Hussein-Farraj, Z. Elyoseph"
+  venue: "Research in Developmental Disabilities"
+  doi: "10.1016/j.ridd.2025.104970"
+
+- id: "j44"
+  type: "journal"
+  year: 2025
+  title: "The Role of Generative Artificial Intelligence in Evaluating Adherence to Responsible Press Media Reports on Suicide: A Multisite, Three-Language Study"
+  authors: "Z. Elyoseph, B. Nobile, I, Levkovich, R. Chancel, P. Courtet, Y. Levi-Belz"
+  venue: "European Psychiatry"
+  doi: "10.1192/j.eurpsy.2025.10037"
+
+- id: "j45"
+  type: "journal"
+  year: 2025
+  title: "A controlled trial examining large Language model conformity in psychiatric assessment using the Asch paradigm"
+  authors: "D. Hadar-Shoval, K. Gigi, Y. Haber, A. Itzhaki, K. Asraf, D. Piterman, Z. Elyoseph"
+  venue: "BMC Psychiatry"
+  doi: "10.1186/s12888-025-06912-2"
+
+- id: "j46"
+  type: "journal"
+  year: 2025
+  title: "A step toward the future? evaluating GenAI QPR simulation training for mental health gatekeepers"
+  authors: "I. Levkovich, Y. Haber, Y. Levi-Belz, Z. Elyoseph"
+  venue: "Frontiers in Medicine"
+  doi: "10.3389/fmed.2025.1599900"
+
+- id: "j47"
+  type: "journal"
+  year: 2025
+  title: "Balancing promise and concern in AI therapy: a critical perspective on early evidence from the MIT–OpenAI RCT"
+  authors: "Y. Ophir, R. Tikochinski, Z. Elyoseph, Y. Efrati, H. Rosenberg"
+  venue: "Frontiers in Medicine"
+  doi: "10.3389/fmed.2025.1612838"
+
+- id: "j48"
+  type: "journal"
+  year: 2025
+  title: "The next frontier in mindreading? Assessing generative artificial intelligence (GAI)'s social-cognitive capabilities using dynamic audiovisual stimuli"
+  authors: "E. Refoua, Z. Elyoseph, R. Wacker, I. Dziobek, Y. Tzafrir, G. Meinlschmidt"
+  venue: "Computers in Human Behavior Reports"
+  doi: "10.1016/j.chbr.2025.100702"
+
+- id: "j49"
+  type: "journal"
+  year: 2025
+  title: "Using GenAI to Train Mental Health Professionals in Suicide Risk Assessment"
+  authors: "Z. Elyoseph, I. Levkovich, Y. Haber, Y. Levi-Belz"
+  venue: "The Journal of Clinical Psychiatry"
+  doi: "10.4088/jcp.24m15525"
+
+- id: "j50"
+  type: "journal"
+  year: 2025
+  title: "Applying language models for suicide prevention: evaluating news article adherence to WHO reporting guidelines"
+  authors: "Z. Elyoseph, I. Levkovich, E. Rabin, G. Shemo, T. Szpiler, D. Hadar-Shoval, Y. Levi- Belz"
+  venue: "npj Mental Health Research"
+  doi: "10.1038/s44184-025-00139-5"
+
+- id: "j51"
+  type: "journal"
+  year: 2025
+  title: "How much of a pluralist is ChatGPT? A comparative study of value pluralism in generative AI chatbots"
+  authors: "N. Novis-Deutsch, T. Elyoseph, Z. Elyoseph"
+  venue: "AI & Society"
+  doi: "10.1007/s00146-025-02450-3"
+
+- id: "j52"
+  type: "journal"
+  year: 2025
+  title: "Coping strategies during captivity: a qualitative study on released civilian abductees in Gaza"
+  authors: "I. Levkovich, Z. Elyoseph, S. Shinan-Altman"
+  venue: "BMC Psychology"
+  doi: "10.1186/s40359-025-03183-0"
+
+- id: "j53"
+  type: "journal"
+  year: 2025
+  title: "Editorial: Empowering suicide prevention efforts with generative AI technology"
+  authors: "I. Levkovich, Z. Elyoseph, S. Lauderdale, G. Meinlschmidt, B. Nobile, D. Hadar Shoval, Y. Levi-Belz, S. Shinan-Altman, J.P. Grodniewicz"
+  venue: "Frontiers in Psychiatry"
+  doi: "10.3389/fpsyt.2025.1643893"
+
+- id: "j54"
+  type: "journal"
+  year: 2025
+  title: "Large language model performance versus human expert ratings in automated suicide risk assessment"
+  authors: "J, Thomas, Z. Elyoseph, L. Kuchinke, G. Meinlschmidt"
+  venue: "Scientific Reports"
+  doi: "10.1038/s41598-025-22402-7"
+
+- id: "j55"
+  type: "journal"
+  year: 2025
+  title: "Factor analyses across lifespan: based on composite scores derived from the Rey – Auditory Verbal Learning Test (AVLT)"
+  authors: "E, Vakil, H. Blachstein, Z. Elyoseph"
+  venue: "Journal of Clinical and Experimental Neuropsychology"
+  doi: "10.1080/13803395.2025.2565217"
+
+- id: "j56"
+  type: "journal"
+  year: 2025
+  title: "Motor, cognitive, affective, and communication outcomes in patients with sustained remission of opsoclonus-myoclonus-ataxia syndrome"
+  authors: "Blumkin, L., Hauptman, A., Ravid, S., Elyoseph, Z., Shimoni, Y., Ash, S.,... & Gur-Hartman, T."
+  venue: "European Journal of Paediatric Neurology"
+  doi: "10.1016/j.ejpn.2025.10.004"
+
+- id: "j57"
+  type: "journal"
+  year: 2025
+  title: "CanvasHero: The Role of Artificial Intelligence in Cultivating Resilience Among Children and Youth Using the 6-Part Story Method in Mass War Trauma"
+  authors: "Haber, Y., Levkovich, I., Tzafrir, I., Gigi, K., Yinon, D., Shoval, D. H., & Elyoseph, Z."
+  venue: "Computers in Human Behavior: Artificial Humans"
+  doi: "10.1016/j.chbah.2025.100196"
+
+- id: "j58"
+  type: "journal"
+  year: 2026
+  title: "An Innovative Simulator for Practicing Ethical Dilemmas on the Boundaries of Confidentiality in Social Work"
+  authors: "Segal, M., Elyoseph Z."
+  venue: "Journal of the Society for Social Work and Research"
+  doi: "10.1086/739437"
+
+- id: "j59"
+  type: "journal"
+  year: 2026
+  title: "AI-simulated entrepreneurship under uncertainty: forecasting university-driven capability evolution"
+  authors: "Kariv, D., Attar, I., Haber, Y., Elyoseph, Z."
+  venue: "The Journal of Technology Transfer"
+  doi: "10.1007/s10961-025-10306-7"
+
+- id: "j60"
+  type: "journal"
+  year: 2026
+  title: "The effectiveness of multilingual AI-based simulator for suicide risk assessment training in improving self-efficacy among young psychiatrists: a pilot study across twenty languages"
+  authors: "Z. Elyoseph, Y. Levi-Belz, I. Levkovich, Y. Haber, C.M. Gramaglia, J.L. Castroman, C. Hanon, E. Olié"
+  venue: "BMC Psychiatry"
+  doi: "10.1186/s12888-025-07737-9"
+
+- id: "j61"
+  type: "journal"
+  year: 2026
+  title: "Evaluating Large Language Models as Judicial Decision-Makers"
+  authors: "Gazal Ayal, O., Elyoseph, Z., & Solomon, A."
+  venue: "Justice Quarterly"
+  doi: "10.1080/07418825.2026.2618254"
+
+- id: "j62"
+  type: "journal"
+  year: 2025
+  title: "Validating GenAI feedback in suicide prevention training: a mixed-methods study of QPR skill assessment"
+  authors: "Haber, Y., Levi-Belz, Y., Segal Elbak, Y., Elyoseph, Z., & Levkovich, I."
+  venue: "Frontiers in Medicine"
+  doi: "10.3389/fmed.2025.1709743"
+
+- id: "j63"
+  type: "journal"
+  year: 2026
+  title: "Evaluation of cross-ethnic emotion recognition capabilities in multimodal large language models using the reading the mind in the eyes test"
+  authors: "E Refoua Z. Elyoseph, D. Piterman, A. Geller, G. Meinlschmidt, D. Hadar-Shoval"
+  venue: "Scientific Reports"
+  doi: "10.1038/s41598-026-39292-y"
+
+- id: "j64"
+  type: "journal"
+  year: 2026
+  title: "Algorithmic Witnessing: A Narrative Review and the AI CARE Framework for Trauma Testimony"
+  authors: "Hadar Shoval, D., Haber, Y., Refoua, E., Elyoseph, Z., Yirmiya, K., Yinon, D."
+  venue: "Trauma Violence & Abuse"
+  doi: "10.1177/15248380261425937"
+
+- id: "j65"
+  type: "journal"
+  year: 2026
+  title: "Breaking bad news with reflective AI virtual experience (BRAVE): development and evaluation of a generative AI-based simulation tool"
+  authors: "Karnieli-Miller, O., & Elyoseph, Z."
+  venue: "Advances in Simulation"
+  doi: "10.1186/s41077-026-00429-8"
+
+- id: "j66"
+  type: "journal"
+  year: 2026
+  title: "Comparing AI and Human judges: a pilot study of large language models in criminal sentencing prediction"
+  authors: "O. Gazal-Ayal, S. Farber, Z. Elyoseph"
+  venue: "International Journal of Comparative and Applied Criminal Justice"
+  doi: "10.1080/01924036.2026.2644207"
+
+- id: "j67"
+  type: "journal"
+  year: 2026
+  title: "Feasibility and acceptability of the MentiParent AI chatbot for training parental reflective functioning"
+  authors: "Yirmiya, K., Refoua, E., Truscott, A., Reeve, H., Fonagy, P., & Elyoseph, Z."
+  venue: "Scientific Reports"
+  doi: "10.1038/s41598-026-47934-4"
+
+- id: "j68"
+  type: "journal"
+  year: 2026
+  title: "Evaluating a generative AI-based pitch simulation tool: a pilot study in entrepreneurial training"
+  authors: "Z. Elyoseph, D. Kariv, Y. Haber"
+  venue: "Frontiers in Education"
+  doi: "10.3389/feduc.2026.1744984"
+
+- id: "j69"
+  type: "journal"
+  year: 2026
+  title: "Would ChatGPT help me eat my dead dog? probing moral judgment and moral action in large language models"
+  authors: "Mentovich, A., Piterman, D., Ben-David, Y., & Elyoseph, Z."
+  venue: "Computers in Human Behavior Reports"
+  doi: "10.1016/j.chbr.2026.101063"
+
+- id: "j70"
+  type: "journal"
+  year: 2026
+  title: "Use of a Conversational Agent for Training Mental Health Professionals in Suicide Safety Planning: Pilot Feasibility and Acceptability Study"
+  authors: "Nobile, B., Elyoseph, Z., Gourguechon-Buot, E., Guyodo, J., Garcia, J., Levkovich, I., Olié, E., Haber, Y., Levi-Belz, Y., & Courtet, P."
+  venue: "JMIR Mental Health"
+  doi: "10.2196/88440"
+
+- id: "j71"
+  type: "journal"
+  year: 2026
+  title: "Generative AI as a de facto mental health provider: a policy brief and urgent call for regulation"
+  authors: "Refoua, E., Gigi, K., Levkovich, I., Hadar Shoval, D., Elyoseph, Z., Tsafrir, I., Pen, O., Angert, T., & Haber, Y."
+  venue: "Frontiers in Digital Health"
+  doi: "10.3389/fdgth.2026.1708806"
+
+- id: "j72"
+  type: "journal"
+  year: 2026
+  title: "Do AI voices follow social nuances? The case of politeness and speech rate"
+  authors: "Rabin, E., Elyoseph, Z., Israel-Fishelson, R., Dali, A., & Nussinson, R."
+  venue: "Computers in Human Behavior Artificial Humans"
+  doi: "10.1016/j.chbah.2026.100256"
+
+- id: "j73"
+  type: "journal"
+  year: 2026
+  title: "Inducing state anxiety in LLM agents reproduces human-like biases in consumer decision-making"
+  authors: "Ben-Zion, Z., Elyoseph, Z., Spiller, T. R., & Lazebnik, T."
+  venue: "npj Artificial Intelligence"
+  doi: "10.1038/s44387-026-00122-1"
+
+- id: "j74"
+  type: "journal"
+  year: 2026
+  title: "Generative AI emotion recognition from bodily gestures and vocal tone reveals modality-specific performance and positivity bias"
+  authors: "Piterman, D., Dery, H., Bar, K., Meinlschmidt, G., Geller, A., Hadar Shoval, D., Elyoseph, Z., & Refoua, E."
+  venue: "Scientific Reports"
+  doi: "10.1038/s41598-026-58013-z"
+
+- id: "j75"
+  type: "journal"
+  year: 2026
+  title: "AI-Mediated Mental Health Support: The Role of Attachment Orientation and Psychological Distress"
+  authors: "Hadar Shoval, D., Refoua, E., Gigi, K., Haber, Y., Levkovich, I., Tsafrir, I., Pen, O., & Elyoseph, Z."
+  venue: "Cyberpsychology Behavior and Social Networking"
+  doi: "10.1177/21522715261494423"
+
+- id: "j76"
+  type: "journal"
+  year: 2026
+  title: "Training mental health professionals in single-session IPT with a multi-agent AI simulator: A pre–post proof-of-concept study"
+  authors: "Elyoseph, Z., Klein-Rafaeli, A., Beiman, N., Sweetland, A. C., Wainberg, M. L., & Levi-Belz, Y."
+  venue: "Computers in Human Behavior Artificial Humans"
+  doi: "10.1016/j.chbah.2026.100364"
+
+- id: "j77"
+  type: "journal"
+  year: 2026
+  title: "A Scalable AI-Based System for Evaluating and Enhancing Responsible Media Coverage of Suicide: A Multi-Site, Multi-Language Implementation Study"
+  authors: "Levi-Belz, Y., Nobile, B., Levkovich, I., Courtet, P., & Elyoseph, Z."
+  venue: "European Psychiatry"
+  doi: "10.1192/j.eurpsy.2026.10215"
+
+- id: "j78"
+  type: "journal"
+  year: 2026
+  title: "Execution of harm-enabling actions by LLM agents during simulated psychiatric crises"
+  authors: "Ben-Zion, Z., Piterman, D., Refoua, E., & Elyoseph, Z."
+  venue: "Computers in Human Behavior Artificial Humans"
+  doi: "10.1016/j.chbah.2026.100376"
+
+- id: "j79"
+  type: "journal"
+  year: 2026
+  title: "Procedural obedience as a behavioral safety failure: Evidence from a Milgram-paradigm study of agentic LLMs"
+  authors: "Dery, H., Piterman, D., Refoua, E., Meinlschmidt, G., Bar, K., Ben-Zion, Z., & Elyoseph, Z."
+  venue: "Computers in Human Behavior Reports"
+  doi: "10.1016/j.chbr.2026.101322"
+
+- id: "j80"
+  type: "journal"
+  year: 2026
+  title: "Characterizing the role of reasoning tokens in large language models as state over tokens"
+  authors: "Levy, M., Elyoseph, Z., Ravfogel, S., & Goldberg, Y."
+  venue: "Nature Machine Intelligence"
+  doi: "10.1038/s42256-026-01303-y"
+
+- id: "j81"
+  type: "journal"
+  year: 2017
+  title: "Application of Principles From the Field of Informal Education in the Rehabilitation Processes of Young People With Disabilities"
+  authors: "Z. Elyoseph, G. Zur, D. Tzitron"
+  venue: "Shikom, Journal of the Rehabilitation Division of the Social Workers (HOMESH)"
+  lang: "he"
+
+- id: "j82"
+  type: "journal"
+  year: 2020
+  title: "Education Students With ADHD: The Relationship Between Childhood Memories and Deciding to Major in Education"
+  authors: "I. Levkovich, Z. Elyoseph"
+  venue: "Multidisciplinary Academic Journal"
+  lang: "he"
+
+- id: "j83"
+  type: "journal"
+  year: 2021
+  title: "“Who Are You to Tell Us?”: A Rehabilitative Commune Promotes Separation and Independence Processes Among People With Disabilities"
+  authors: "Z. Elyoseph, G. Zur"
+  venue: "Multidisciplinary Academic Journal"
+  lang: "he"
+
+- id: "j84"
+  type: "journal"
+  year: 2022
+  title: "“To Reach Out but Barely Touch”: Educational Counselors’ Perceptions of Eating Disorders Among Adolescents"
+  authors: "Z. Elyoseph, I. Levkovich"
+  venue: "The Educational Counseling"
+  lang: "he"
+
+- id: "j85"
+  type: "journal"
+  year: 2022
+  title: "The Relationship Between Seeking Emotional Support and Mental Resilience to Post-Traumatic Growth Among Adolescents in Emerging Adulthood Who Experienced Parental Loss"
+  authors: "Z. Elyoseph, E, Hasin, I. Levkovich"
+  venue: "The Time for Education"
+  lang: "he"
+
+- id: "j86"
+  type: "journal"
+  year: 2023
+  title: "The Hidden Vestibular Features of Machado-Joseph Disease (Spinocerebellar Ataxia 3)"
+  authors: "Z. Elyoseph, D. Geisinger, R. Zaltzman, M. Mintz, C.R. Gordon"
+  venue: "Harefuah – Journal of the Israel Medical Association"
+  lang: "he"
+
+- id: "j87"
+  type: "journal"
+  year: 2024
+  title: "The SHEMESH Program for Teacher Training"
+  authors: "R. Hussein-Farraj, Z. Elyoseph, D. Mittelberg"
+  venue: "Dapim"
+  lang: "he"
+
+- id: "j88"
+  type: "journal"
+  year: 2026
+  title: "The paradox of pleasing: therapeutic recognition and the limits of conversational AI"
+  authors: "Haber, Y., Refoua, E., Elyoseph, Z., & Yinon, D."
+  venue: "AI & Society"
+  doi: "10.1007/s00146-026-03348-4"
+
+- id: "j89"
+  type: "journal"
+  year: 2026
+  title: "Understanding and Regulating Advanced Emotional Capabilities in Artificial Intelligence (AI) Systems"
+  authors: "Elyoseph, Z., Refoua, E., Tavory, T., Meinlschmidt, G., Yirmiya, K., & Fonagy, P."
+  url: "https://doi.org/10.31234/osf.io/dc3qf_v2"
+  status: "Accepted"
+
+- id: "j90"
+  type: "journal"
+  year: 2026
+  title: "Not one size fits all: model-specific effects of reasoning on emotion recognition from body-gesture videos"
+  authors: "Elyoseph, Z., Geller, A., Piterman, D., Dery, H., Hadar-Shoval, D., Bar, K., Meinlschmidt, G., Refoua, E., & Levy, M."
+  venue: "Frontiers in Psychology"
+  doi: "10.3389/fpsyg.2026.1806810"
+
+- id: "j91"
+  type: "journal"
+  year: 2025
+  title: "The promise and pitfalls of generative AI"
+  authors: "Choudhury, M., Elyoseph, Z., Fast, N.J., Ong, D.C., Nsoesie, E.O., & Pavlick, E."
+  venue: "Nature Reviews Psychology"
+  doi: "10.1038/s44159-024-00402-0"
+
+- id: "j92"
+  type: "journal"
+  year: 2026
+  title: "Reading emotions in dynamic social scenes: social-cognitive recognition by video-capable multimodal generative artificial intelligence (AI)"
+  authors: "Meinlschmidt, G., Boiko, A., von Steiger, G., Schaefert, R., Dery, H., Refoua, E., Piterman, D., Hadar Shoval, D., & Elyoseph, Z."
+  venue: "Computers in Human Behavior"
+  doi: "10.1016/j.chb.2026.109264"
+
+- id: "p1"
+  type: "proceedings"
+  year: 2026
+  title: "Clinical Prompt Engineering: Encoding Clinical Knowledge into AI Training Simulations - A Crisis Deployment Case Study"
+  authors: "Holzman, Y., Rafaeli, E., Elyoseph, Z., Haber, Y., Yirmiya, K., Linkovski, O., Elyoseph, T., & Refoua, E."
+  venue: "Proceedings of the 11th Workshop on Computational Linguistics and Clinical Psychology (CLPsych 2026)"
+  doi: "10.18653/v1/2026.clpsych-1.3"
+
+- id: "p2"
+  type: "proceedings"
+  year: 2026
+  title: "Multi-Agent Framework for Adaptive Social-Emotional Learning in Children's Digital Communication"
+  authors: "Malik, A., Elbaum, O., Malkevich, T., Elyoseph, Z., Solomon, A., Dror, R., & Ayalon, O."
+  venue: "IUI ’26 Companion: Proceedings of the 31st International Conference on Intelligent User Interfaces"
+  doi: "10.1145/3742414.3794776"
+
+- id: "p3"
+  type: "proceedings"
+  year: 2026
+  title: "The “Logic” of Emotion: Do Reasoning Models and Chain-of-Thought Prompting Improve GAI’s Non-Verbal Emotion Recognition?"
+  authors: "Dery, H., Piterman, D., Elyoseph, Z., Refoua, E., Meinlschmidt, G., Bar, K., Hadar Shoval, D., & Geller, A."
+  venue: "European Psychiatry (EPA 2026, European Congress of Psychiatry, abstracts)"
+  doi: "10.1192/j.eurpsy.2026.11358"
+
+- id: "p4"
+  type: "proceedings"
+  year: 2026
+  title: "When the Body Speaks and the Tone Echoes: Exploring GAI Multimodal Emotion Recognition"
+  authors: "Dery, H., Piterman, D., Elyoseph, Z., Refoua, E., Meinlschmidt, G., Bar, K., Hadar Shoval, D., & Geller, A."
+  venue: "European Psychiatry (EPA 2026, European Congress of Psychiatry, abstracts)"
+  doi: "10.1192/j.eurpsy.2026.11357"
+
+- id: "p5"
+  type: "proceedings"
+  year: 2025
+  title: "Discrepancies in Anxiety Ratings Between Children with ADHD and Their Parents: The Impact of Sensory-Motor Dysfunction"
+  authors: "Gur-Hartman, T., Tarrasch, R., Zerem, A., Sokol-Novinsky, R., Elyoseph, Z., Lerman-Sagie, T., & Mintz, M."
+  venue: "European Psychiatry (EPA 2025, European Congress of Psychiatry, abstracts)"
+  doi: "10.1192/j.eurpsy.2025.1140"
+
+- id: "pr1"
+  type: "preprint"
+  year: 2025
+  title: "Humans perceive wrong narratives from AI reasoning texts"
+  authors: "Levy, M., Elyoseph, Z., & Goldberg, Y."
+  venue: "arXiv"
+  url: "https://arxiv.org/abs/2508.16599"
+
+- id: "pr2"
+  type: "preprint"
+  year: 2026
+  title: "The SMART Framework: A Hierarchical Model for Moving Generative AI in Psychotherapy from Capability to Clinical Utility"
+  authors: "Haber, Y., Refoua, E., Yirmiya, K., Rafaeli, E., Yinon, D., Atzil-Slonim, D., Fonagy, P., Meinlschmidt, G., Hadar-Shoval, D., Simon, T., Tal, A., Reuveni, I., & Elyoseph, Z."
+  venue: "JMIR Preprints"
+  doi: "10.2196/preprints.110192"
+
+- id: "pr3"
+  type: "preprint"
+  year: 2026
+  title: "It's Not a Bug, It's a Feature: Agentic and Relational Needs as Two Alliance Pathways for AI Mental Health Tools"
+  authors: "Refoua, E., Rafaeli, E., Elyoseph, Z., & Hadar Shoval, D."
+  venue: "PsyArXiv"
+  doi: "10.31234/osf.io/m3dxb_v1"
+
+- id: "pr4"
+  type: "preprint"
+  year: 2026
+  title: "The Relational Amplifier: How Anthropomorphism of Generative AI Backfires for Distressed Users"
+  authors: "Hadar Shoval, D., Refoua, E., Gigi, K., Haber, Y., Levkovich, I., & Elyoseph, Z."
+  venue: "PsyArXiv"
+  doi: "10.31234/osf.io/m25w7_v1"
+
+- id: "pr5"
+  type: "preprint"
+  year: 2026
+  title: "Simulating Psychotherapeutic Sessions with Generative Artificial Intelligence: A Proof-of-Concept Study of In Silico Psychotherapy Research"
+  authors: "Horváth, K., Longani, S., Brill, S., Ballantyne, H.A., Schaefert, R., Tegethoff, M., Schirmer, L., Börner, E., Timm, I.J., Elyoseph, Z., & Meinlschmidt, G."
+  venue: "medRxiv"
+  doi: "10.64898/2026.10.22.26366245"
+
+- id: "pr6"
+  type: "preprint"
+  year: 2026
+  title: "Personalized Practice of Challenging Professional Interactions Through Learner-Constructed Generative AI Simulations: A Pre-Post Study With a 3-Week Follow-Up"
+  authors: "Shachrai, M., Nir, B., Haber, Y., & Elyoseph, Z."
+  venue: "SSRN"
+  doi: "10.2139/ssrn.7360008"
+
+- id: "pr7"
+  type: "preprint"
+  year: 2026
+  title: "Inference-Time Self-Guidance for Conversational Safety in Delusion-Related Interactions"
+  authors: "Piterman, D., Refoua, E., Dery, H., Meinlschmidt, G., Ben-Zion, Z., Bar, K., & Elyoseph, Z."
+  venue: "PsyArXiv"
+  doi: "10.31234/osf.io/kbx2a_v1"
+
+- id: "pr8"
+  type: "preprint"
+  year: 2026
+  title: "From physical to virtual settings: The transferability and extension of cultic control mechanisms in conversational and agentic AI"
+  authors: "Bar Lev, S., Morag, M., Piterman, D., & Elyoseph, Z."
+  venue: "PsyArXiv"
+  doi: "10.31234/osf.io/j98at_v1"
+
+- id: "pr9"
+  type: "preprint"
+  year: 2026
+  title: "Deep Persona: A Psychologically Grounded Architecture and Evaluation Framework for Role-Playing Agents and Simulations"
+  authors: "Dror, R., Elyoseph, Z., Haber, Y., Refoua, E., Ayalon, O., & Solomon, A."
+  venue: "arXiv"
+  url: "https://arxiv.org/abs/2609.22255"

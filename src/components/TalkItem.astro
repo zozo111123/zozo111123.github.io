@@ -1,0 +1,29 @@
+---
+import { t, type Lang } from '../i18n';
+import { fmtDate } from '../data';
+
+interface Props {
+  lang: Lang;
+  talk: { id: string; data: { date: string; title: string; event: string; location: string; role: 'keynote' | 'plenary' | 'invited' | 'talk' | 'workshop'; scope: string; slides?: string; video?: string; page?: string } };
+}
+
+const { lang, talk } = Astro.props;
+const d = talk.data;
+const s = t[lang];
+const chip = { keynote: 'chip chip--clay', plenary: 'chip chip--camel', invited: 'chip chip--green', talk: 'chip chip--ghost', workshop: 'chip chip--ghost' }[d.role];
+const hebrew = /[\u0590-\u05FF]/.test(d.title);
+---
+
+<li class="talk" data-scope={d.scope} data-role={d.role}>
+  <div class={hebrew ? undefined : 'ltr'}>
+    {d.page ? <a class="talk__title" href={d.page}>{d.title}</a> : <span class="talk__title">{d.title}</span>}
+    <div class="talk__meta"><span class="mono">{fmtDate(d.date)}</span> · {d.event} · {d.location}</div>
+    {(d.slides || d.video) && (
+      <div class="talk__links">
+        {d.slides && <a href={d.slides}>{s.slides} ↗</a>}
+        {d.video && <a href={d.video}>{s.video} ↗</a>}
+      </div>
+    )}
+  </div>
+  <span class={chip}>{s.roles[d.role]}</span>
+</li>

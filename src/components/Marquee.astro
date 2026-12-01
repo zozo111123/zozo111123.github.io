@@ -1,0 +1,21 @@
+---
+// Infinite ticker. The group is rendered twice so the -50% loop is seamless.
+interface Props {
+  items: readonly string[];
+  label?: string;
+  variant?: string; // extra classes: marquee--rev, marquee--outline, marquee--camel, marquee--tilt
+  speed?: number; // seconds per loop
+}
+const { items, label, variant = '', speed = 70 } = Astro.props;
+---
+
+<div class={`marquee ${variant}`} style={`--speed:${speed}s`} role="marquee" aria-label={label ? `${label} ${items.join(', ')}` : items.join(', ')}>
+  <div class="marquee__track" aria-hidden="true">
+    {[0, 1].map(() => (
+      <div class="marquee__group">
+        {label && <span class="marquee__label">{label}</span>}
+        {items.map((x) => <span class="marquee__item" dir="auto">{x}</span>)}
+      </div>
+    ))}
+  </div>
+</div>

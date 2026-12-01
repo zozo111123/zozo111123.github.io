@@ -1,0 +1,13 @@
+# Claude Code skills shown on the Skills page.
+# Before adding a skill, check its files for API keys, personal paths, voice samples and account details:
+# the repo is public, so everything here and in public/files/ is visible to everyone.
+#
+# Example entry:
+# - id: "hebrew-docx"
+#   name: "hebrew-docx"
+#   he: { summary: "יצירת מסמכי Word בעברית עם יישור לימין ופונטים נכונים." }
+#   en: { summary: "Create Hebrew Word documents with correct right-to-left layout and fonts." }
+#   link: "https://github.com/zozo111123/claude-skills/tree/main/hebrew-docx"
+#   tags: ["writing", "hebrew"]
+
+[]

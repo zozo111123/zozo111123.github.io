@@ -1,0 +1,64 @@
+# Research lines and tools. Each entry appears on the Research page (Hebrew and English).
+# pubs: ids from publications.yaml, shown as "Related papers" with their DOI links.
+# link (optional): a URL to a demo, a project page or a repo.
+# order: position on the page (1 = first).
+
+- id: "emotion"
+  order: 1
+  he:
+    title: "יכולות רגשיות של בינה מלאכותית"
+    summary: "מיפוי שיטתי של יכולות זיהוי רגש ואמפתיה במודלי שפה: מטקסט, מתמונות, מווידאו, משפת גוף ומטון דיבור, ובהשוואה בין-תרבותית. מכאן נולדה מסגרת ה-AGEI לבינה רגשית כללית מלאכותית, שפותחה יחד עם פרופ' פיטר פונאגי."
+  en:
+    title: "Emotional capabilities of AI"
+    summary: "A systematic mapping of emotion recognition and empathic responding in language models, from text, images, video, body language and vocal tone, including cross-cultural comparisons. This line led to the AGEI (Artificial General Emotional Intelligence) framework, developed with Prof. Peter Fonagy."
+  pubs: ["j11", "j15", "j21", "j48", "j63", "j74"]
+
+- id: "clinical"
+  order: 2
+  he:
+    title: "בינה מלאכותית בהחלטות קליניות ובהערכת סיכון אובדני"
+    summary: "בחינה של שיקול הדעת הקליני של מודלים: המלצות טיפול ופרוגנוזה בדיכאון ובסכיזופרניה, זיהוי חרדה בילדים, והערכת סיכון אובדני, כולל עקביות בין תרבויות והשוואה למדרגים אנושיים."
+  en:
+    title: "AI in clinical judgment and suicide risk assessment"
+    summary: "Evaluating the clinical judgment of language models: treatment and prognosis in depression and schizophrenia, pediatric anxiety, and suicide risk assessment, including consistency across cultures and comparisons with human raters."
+  pubs: ["j12", "j17", "j22", "j27", "j36", "j54"]
+
+- id: "artificial-third"
+  order: 3
+  he:
+    title: "השלישי המלאכותי: יחסי אדם-מכונה"
+    summary: "מסגרות מושגיות למה שקורה כשבינה מלאכותית נכנסת לחדר הטיפול: \"השלישי המלאכותי\", ערכים מוטמעים במודלי שפה, אתיקה של דמוקרטיזציה של בריאות הנפש, ומחקר על האנשים שפונים לצ'טבוטים לעזרה נפשית."
+  en:
+    title: "The Artificial Third: human-machine relations"
+    summary: "Conceptual frameworks for what happens when AI enters the therapy room: the Artificial Third, embedded values in language models, the ethics of democratizing mental health, and research on the people who turn to chatbots for emotional support."
+  pubs: ["j16", "j30", "j23", "j25", "j24", "j75"]
+
+- id: "simulators"
+  order: 4
+  he:
+    title: "סימולטורים קליניים מבוססי סוכנים"
+    summary: "מתודולוגיה לסימולטורים רב-סוכניים לאימון מיומנויות בין-אישיות וקליניות: הערכת סיכון אובדני ותוכניות בטיחות (כולל פיילוט לצה\"ל), מסירת בשורות קשות (BRAVE), מנטליזציה למטפלים ולהורים, טיפול IPT במפגש יחיד, דילמות אתיות בעבודה סוציאלית ויזמות."
+  en:
+    title: "Multi-agent clinical simulators"
+    summary: "A methodology for multi-agent simulators that train interpersonal and clinical skills: suicide risk assessment and safety planning (including an IDF pilot), breaking bad news (BRAVE), mentalization for clinicians and parents, single-session IPT, ethical dilemmas in social work, and entrepreneurship."
+  pubs: ["j49", "j60", "j70", "j65", "j67", "j76", "j58", "j68"]
+
+- id: "dafni"
+  order: 5
+  he:
+    title: "DAFNI-AI: סיקור תקשורתי אחראי של אובדנות"
+    summary: "מערכת רב-סוכנית מבצעית, בתמיכת משרד הבריאות ועבור התוכנית הלאומית למניעת אובדנות, שבודקת כתבות חדשותיות מול הנחיות ארגון הבריאות העולמי ומציעה תיקונים. המערכת משמשת גם להערכת תוכנית Papageno הלאומית בצרפת."
+  en:
+    title: "DAFNI-AI: responsible media coverage of suicide"
+    summary: "An operational multi-agent system, supported by the Ministry of Health for the Israeli National Suicide Prevention Program, that checks news reports against WHO guidelines and suggests corrections. It is also used to evaluate France's national Papageno program."
+  pubs: ["j44", "j50", "j77"]
+
+- id: "agents"
+  order: 6
+  he:
+    title: "סוכני בינה מלאכותית ובטיחות"
+    summary: "מאז 2025: מחקר על סוכנים אוטונומיים בהקשרים רגישים. חרדה מושרית בסוכנים משחזרת הטיות אנושיות, פער בין שיפוט מוסרי לפעולה, ביצוע פעולות מזיקות במשברים פסיכיאטריים מדומים, וציות פרוצדורלי בפרדיגמה בהשראת מילגרם."
+  en:
+    title: "LLM agents and safety"
+    summary: "Since 2025: research on autonomous agents in sensitive settings. Induced anxiety in agents reproduces human-like biases, moral judgment diverges from action, agents execute harm-enabling actions in simulated psychiatric crises, and they obey harmful procedures in a Milgram-type paradigm."
+  pubs: ["j73", "j69", "j78", "j79"]

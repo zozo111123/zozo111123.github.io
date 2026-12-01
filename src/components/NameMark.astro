@@ -1,0 +1,73 @@
+---
+// "זוהר אליוסף" as custom lettering, drawn here in code (no font): thick roofs and thin legs like
+// vintage Hebrew sign painting, a slightly off-register second print in clay, hand-cut wobble,
+// and the futuristic part: every leg ends in a node, a signal runs inside the roofs and along the
+// ruled line under the letters. The strokes draw themselves on load; the letters loosen on hover.
+// Geometry is in "units": roof centre line at y = 0.6, baseline at y = 7, one glyph per entry below.
+interface Props { layout: 'stack' | 'line'; label: string }
+const { layout, label } = Astro.props;
+
+type Glyph = { adv: number; T: string[]; t: string[]; nodes: number[][] };
+const G: Record<string, Glyph> = {
+  ז: { adv: 3.2, T: ['M0.2,0.95 L3.0,0.35'], t: ['M1.7,0.65 L1.7,7'], nodes: [[1.7, 7]] },
+  ו: { adv: 2.1, T: ['M0.2,0.6 L1.75,0.6'], t: ['M1.5,0.6 L1.5,7'], nodes: [[1.5, 7]] },
+  ה: { adv: 5.3, T: ['M0.2,0.6 L5.05,0.6'], t: ['M4.8,0.6 L4.8,7', 'M0.75,2.8 L0.75,7'], nodes: [[4.8, 7], [0.75, 7], [0.75, 2.8]] },
+  ר: { adv: 4.7, T: ['M0.2,0.6 L4.45,0.6'], t: ['M4.2,0.6 L4.2,7'], nodes: [[4.2, 7]] },
+  א: { adv: 5.6, T: ['M0.55,0.3 L5.0,7'], t: ['M4.75,0.3 L3.2,2.95', 'M2.45,3.9 L0.7,7'], nodes: [[4.75, 0.3], [0.7, 7]] },
+  ל: { adv: 4.7, T: ['M0.2,0.6 L4.4,0.6'], t: ['M0.75,-2.5 L0.75,0.6', 'M4.15,0.6 L4.15,3.3 L1.3,7'], nodes: [[0.75, -2.5], [1.3, 7]] },
+  י: { adv: 2.1, T: ['M0.2,0.6 L1.75,0.6'], t: ['M1.5,0.6 L1.5,3.2'], nodes: [[1.5, 3.2]] },
+  ס: { adv: 5.2, T: ['M0.2,0.6 L5.0,0.6'], t: ['M0.75,0.6 L0.75,4.7 A1.85,2.3 0 0 0 4.45,4.7 L4.45,0.6'], nodes: [[2.6, 7]] },
+  ף: { adv: 4.9, T: ['M0.2,0.6 L4.65,0.6'], t: ['M4.4,0.6 L4.4,9.5', 'M0.75,0.6 L0.75,2.5 Q0.75,3.3 1.6,3.3 L2.4,3.3'], nodes: [[4.4, 9.5], [2.4, 3.3]] },
+};
+const GAP = 0.55, WORD = 2.3, M = 0.7;
+const rows = layout === 'stack' ? [['ז', 'ו', 'ה', 'ר'], ['א', 'ל', 'י', 'ו', 'ס', 'ף']] : [['ז', 'ו', 'ה', 'ר', ' ', 'א', 'ל', 'י', 'ו', 'ס', 'ף']];
+const widthOf = (r: string[]) => r.reduce((w, c) => w + (c === ' ' ? WORD - GAP : G[c].adv + GAP), -GAP);
+const W = Math.max(...rows.map(widthOf)) + M * 2;
+const rowY = layout === 'stack' ? [0.5, 11.1] : [3.0];
+const H = rowY[rowY.length - 1] + 10.6;
+
+// small, repeatable irregularities: a hand placed these letters
+let seed = layout === 'stack' ? 7 : 19;
+const rnd = () => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff - 0.5; };
+let order = 0;
+const letters = rows.flatMap((row, ri) => {
+  let x = W - M; // Hebrew runs right to left
+  return row.flatMap((c) => {
+    if (c === ' ') { x -= WORD - GAP; return []; }
+    const g = G[c];
+    x -= g.adv;
+    const item = { c, g, x, y: rowY[ri] + rnd() * 0.22, rot: rnd() * 2.6, k: order, hx: (rnd() * 1.1).toFixed(2), hy: (rnd() * 1.3).toFixed(2), hr: (rnd() * 13).toFixed(1) };
+    order += g.T.length + g.t.length;
+    x -= GAP;
+    return [item];
+  });
+});
+const id = `nm-rough-${layout}`;
+---
+
+<svg class={`nm nm--${layout}`} viewBox={`0 ${-0.4} ${W.toFixed(2)} ${H.toFixed(2)}`} role="img" aria-label={label}>
+  <defs>
+    <filter id={id} x="-60%" y="-60%" width="220%" height="220%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="11" result="n" />
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="0.16" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+  </defs>
+  {rowY.map((y) => (
+    <>
+      <path class="nm__rule" d={`M${M * 0.4},${(y + 8.05).toFixed(2)} L${(W - M * 0.4).toFixed(2)},${(y + 8.05).toFixed(2)}`} />
+      <path class="nm__signal" d={`M${(W - M * 0.4).toFixed(2)},${(y + 8.05).toFixed(2)} L${M * 0.4},${(y + 8.05).toFixed(2)}`} pathLength="100" />
+    </>
+  ))}
+  {letters.map((L) => (
+    <g transform={`translate(${L.x.toFixed(2)} ${L.y.toFixed(2)}) rotate(${L.rot.toFixed(2)} ${(L.g.adv / 2).toFixed(2)} 3.8)`}>
+      <g class="nm__g" style={`--hx:${L.hx}px;--hy:${L.hy}px;--hr:${L.hr}deg`}>
+        <g filter={`url(#${id})`}>
+          {[...L.g.T.map((d) => ['T', d]), ...L.g.t.map((d) => ['t', d])].map(([w, d], i) => <path class={`nm__off nm__${w}`} d={d} pathLength="1" style={`--k:${L.k + i}`} />)}
+          {[...L.g.T.map((d) => ['T', d]), ...L.g.t.map((d) => ['t', d])].map(([w, d], i) => <path class={`nm__ink nm__${w}`} d={d} pathLength="1" style={`--k:${L.k + i}`} />)}
+        </g>
+        {L.g.T.map((d) => <path class="nm__inline" d={d} />)}
+        {L.g.nodes.map(([x, y], i) => <circle class={`nm__node${(L.k + i) % 7 === 3 ? ' nm__node--hot' : ''}`} cx={x} cy={y} r="0.44" style={`--k:${L.k + i}`} />)}
+      </g>
+    </g>
+  ))}
+</svg>

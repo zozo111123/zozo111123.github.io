@@ -1,0 +1,49 @@
+# Songs: one entry per song. Fields:
+#   id (unique), date "YYYY" / "YYYY-MM" / "YYYY-MM-DD", he/en {title, summary},
+#   audio: path under public/ (e.g. /audio/name.mp3)  and/or  video: a public URL (YouTube / Facebook post)
+#   cover: path under public/ (portrait 4:5 works best), credit: tool used (optional), link: post URL (optional)
+- id: "mikloud-leclaude"
+  date: "2026-09"
+  he:
+    title: "אני חיה לי מקלוד לקלוד"
+    summary: "שיר עם הומור על החיים בין מודלי שפה: טוקנים שמתפזרים ברוח, סוכן שיצא להפסקה, Vibe Coding ושבוע שלם של בקרת קוד. יצרתי אותו יחד עם אלעד רפואה."
+  en:
+    title: "I Live from Claude to Claude"
+    summary: "A tongue-in-cheek song about life among language models: tokens scattered to the wind, an agent gone on a break, vibe coding and a whole week of code review. Made together with Elad Refuah."
+  audio: "/audio/mikloud-leclaude.mp3"
+  cover: "/images/songs/mikloud-leclaude.webp"
+  credit: "Suno"
+
+- id: "hachlafa"
+  date: "2025-01-31"
+  he:
+    title: "שאלה ההחלפה"
+    summary: "שיר שכתבתי והלחנתי עם Suno. הופעת בכורה במפגש הקהילתי של השלישי המלאכותי."
+  en:
+    title: "The Replacement Question"
+    summary: "A song I wrote and composed with Suno, premiered at an Artificial Third community meetup."
+  video: "https://www.youtube.com/watch?v=wF3G2epuLSQ"
+  cover: "https://i.ytimg.com/vi/wF3G2epuLSQ/hqdefault.jpg"
+  credit: "Suno"
+
+- id: "metumtam"
+  date: "2026-06-19"
+  he:
+    title: "מטומטם"
+    summary: "שיר סאטירי וקליט על כיתה ועל המרצה שלה, שמעבירים הכול לבינה המלאכותית ומאבדים בדרך יכולת אנושית משותפת. בשביל כל מי שאכפת לו מחינוך. יצרתי אותו יחד עם יפעת פילו."
+  en:
+    title: "Dumb (מטומטם)"
+    summary: "A catchy satirical song about a class and its lecturer who hand everything over to AI and lose a shared human ability on the way. For anyone who cares about education. Made together with Yifat Filo."
+  video: "https://www.facebook.com/reel/2718893971839870/"
+  credit: "ChatGPT + Suno"
+
+- id: "shir-habina-2025"
+  date: "2025-06-27"
+  he:
+    title: "שיר הבינה של 2025"
+    summary: "שיר שתפור מכל הקלישאות שאנשים מספרים לי על בינה מלאכותית, כולל אמא שהפסיקה להזמין לארוחת שישי כי היא מדברת עם ChatGPT."
+  en:
+    title: "The AI Song of 2025"
+    summary: "A song stitched together from all the AI clichés people keep telling me, including a mother who stopped inviting the family to Friday dinner because she talks to ChatGPT."
+  video: "https://www.facebook.com/reel/2108448206307467/"
+  credit: "Suno"

@@ -1,0 +1,68 @@
+---
+import Base from '../../layouts/Base.astro';
+import Split from '../Split.astro';
+import { t, profile, type Lang } from '../../i18n';
+import { getSkills } from '../../data';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t[lang];
+const skills = await getSkills();
+---
+
+<Base lang={lang} page="skills/" title={s.skillsTitle}>
+  <section class="phead" data-shape="lattice" data-shape-at="end" data-shape-size="0.8">
+    <div class="wrap">
+      <span class="kicker">Claude Code</span>
+      <h1 class="phead__title"><Split text={s.nav.skills} base={100} /></h1>
+      <p class="lead">{s.skillsIntro}</p>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:20px" data-shape="rest" data-shape-at="center" data-shape-size="1.7">
+    <div class="wrap">
+      {skills.length === 0 ? (
+        <div class="about" style="align-items:center">
+          <div class="term" data-reveal>
+            <div class="term__bar" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="term__body">
+              <span class="prompt">~/skills $</span> <span id="typed" data-text={s.skillsEmpty} dir="auto">{s.skillsEmpty}</span><span class="caret" aria-hidden="true"></span>
+            </div>
+          </div>
+          <figure class="polaroid" style="position:relative;max-width:300px;justify-self:center;--rot:4deg;background:var(--green)" data-tilt="10">
+            <img src={profile.avatar} alt={s.avatarNote} width="800" height="900" loading="lazy" />
+            <figcaption style="color:var(--camel-2)">{s.avatarNote}</figcaption>
+          </figure>
+        </div>
+      ) : (
+        <div class="grid-cards">
+          {skills.map((k, i) => (
+            <div data-reveal={i % 3}>
+              <a class="bcard" href={k.data.link} data-tilt="6" style="padding:24px;gap:12px">
+                <h3 class="ltr mono" style="font-size:1.1rem;font-weight:700">{k.data.name}</h3>
+                <p style="margin:0;color:var(--ink-2)">{k.data[lang].summary}</p>
+                <div class="chips" style="margin-top:auto">{k.data.tags.map((tag) => <span class="chip chip--ghost">{tag}</span>)}</div>
+                <span class="mcard__go">{s.open} ↗</span>
+              </a>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  </section>
+
+  <script>
+    // Type the empty-state line like a terminal
+    const el = document.getElementById('typed');
+    if (el && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const full = el.dataset.text ?? '';
+      el.textContent = '';
+      let i = 0;
+      const tick = () => {
+        el.textContent = full.slice(0, ++i);
+        if (i < full.length) setTimeout(tick, 45 + Math.random() * 70);
+      };
+      setTimeout(tick, 700);
+    }
+  </script>
+</Base>

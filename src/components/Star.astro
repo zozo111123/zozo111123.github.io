@@ -1,0 +1,14 @@
+---
+// Twelve-point asterisk used as a spinning ornament.
+interface Props { class?: string }
+const { class: cls = '' } = Astro.props;
+const pts = Array.from({ length: 24 }, (_, i) => {
+  const a = (i / 24) * Math.PI * 2 - Math.PI / 2;
+  const r = i % 2 === 0 ? 50 : 20;
+  return `${(50 + r * Math.cos(a)).toFixed(2)},${(50 + r * Math.sin(a)).toFixed(2)}`;
+}).join(' ');
+---
+
+<span class={cls} aria-hidden="true">
+  <svg viewBox="0 0 100 100"><polygon points={pts} fill="currentColor" /></svg>
+</span>

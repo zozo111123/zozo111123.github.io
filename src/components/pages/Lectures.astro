@@ -1,0 +1,68 @@
+---
+import Base from '../../layouts/Base.astro';
+import TalkItem from '../TalkItem.astro';
+import Split from '../Split.astro';
+import Marquee from '../Marquee.astro';
+import { t, profile, type Lang } from '../../i18n';
+import { getLectures, places } from '../../data';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t[lang];
+
+const talks = await getLectures();
+const years = [...new Set(talks.map((x) => x.data.date.slice(0, 4)))];
+const scopes = ['all', 'international', 'local'] as const;
+---
+
+<Base lang={lang} page="lectures/" title={s.lecturesTitle}>
+  <section class="phead" data-shape="globe" data-shape-at="end" data-shape-size="0.8">
+    <div class="wrap">
+      <span class="kicker">{s.lecturesTitle}</span>
+      <h1 class="phead__title"><Split text={s.lecturesTitle} base={100} /></h1>
+      <p class="lead">{s.lecturesIntro}</p>
+      <figure class="polaroid talkshot" data-tilt="8" data-reveal="1">
+        <span class="tape" aria-hidden="true"></span>
+        <img class="dif" src={profile.talkPhoto} alt={s.talkNote} width="1505" height="1003" loading="lazy" />
+        <figcaption>{s.talkNote}</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <Marquee items={places(talks)} label={s.placesLabel} variant="marquee--outline" speed={70} />
+
+  <section class="sec" style="padding-top:30px" data-shape="rest" data-shape-at="center" data-shape-size="1.7">
+    <div class="wrap">
+      <div class="toolbar">
+        <div class="chips" role="group">
+          {scopes.map((key, i) => (
+            <button class="chip" type="button" data-scope-filter={key} aria-pressed={i === 0 ? 'true' : 'false'}>{s.scopes[key]}</button>
+          ))}
+        </div>
+      </div>
+
+      {years.map((y) => (
+        <div class="ygroup" data-group>
+          <div class="ygroup__label">{y}</div>
+          <ul class="tlist">
+            {talks.filter((x) => x.data.date.startsWith(y)).map((x) => <TalkItem lang={lang} talk={x} />)}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <script>
+    const chips = [...document.querySelectorAll<HTMLButtonElement>('.chip[data-scope-filter]')];
+    const items = [...document.querySelectorAll<HTMLElement>('.talk[data-scope]')];
+    const groups = [...document.querySelectorAll<HTMLElement>('[data-group]')];
+    for (const c of chips) {
+      c.addEventListener('click', () => {
+        const f = c.dataset.scopeFilter;
+        for (const o of chips) o.setAttribute('aria-pressed', String(o === c));
+        for (const el of items) el.hidden = f !== 'all' && el.dataset.scope !== f;
+        for (const g of groups) g.hidden = !g.querySelector('.talk:not([hidden])');
+      });
+    }
+  </script>
+</Base>

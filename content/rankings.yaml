@@ -1,0 +1,92 @@
+# Independent bibliometric reviews that rank Prof. Elyoseph among the most productive authors in a field.
+# Every entry was checked in the review's full text (table/figure noted in `where`). Keep it that way:
+# add only rankings read in the source itself, never from an abstract or a search snippet.
+#   rank: position in the review's author table; tied: true when shared; papers: his count; docs: documents analysed
+- id: "rama2025"
+  rank: 1
+  tied: false
+  he: { field: "בינה מלאכותית יוצרת בבריאות הנפש" }
+  en: { field: "Generative AI in mental health" }
+  papers: 19
+  docs: 917
+  data: "Scopus, 2021–2025"
+  source: "Rama & Jannah (2025), SCHOULID 10(3)"
+  where: "Table 4"
+  doi: "10.23916/086856011"
+- id: "rodriguez2025"
+  rank: 2
+  tied: false
+  he: { field: "בינה מלאכותית יוצרת בבריאות הנפש", note: "המחבר המצוטט ביותר ברשימה, 397 ציטוטים" }
+  en: { field: "Generative AI in mental health", note: "most cited author in the table, 397 citations" }
+  papers: 16
+  docs: 1988
+  data: "Scopus, 2020–2025"
+  source: "Rodríguez Cevallos (2025), Salmus 1(2)"
+  where: "Table 2"
+  doi: "10.61347/rcss.v1i2.e9"
+- id: "liu2024"
+  rank: 2
+  tied: true
+  he: { field: "ChatGPT בחינוך" }
+  en: { field: "ChatGPT in education" }
+  papers: 4
+  docs: 385
+  data: "Web of Science, 2022–2024"
+  source: "Liu Shang (2024), Advances in Educational Technology and Psychology 8(3)"
+  where: "Figures 6–7"
+  doi: "10.23977/aetp.2024.080308"
+- id: "wang2026"
+  rank: 3
+  tied: false
+  he: { field: "מודלי שפה גדולים באתיקה רפואית" }
+  en: { field: "Large language models in medical ethics" }
+  papers: 8
+  docs: 1604
+  data: "Web of Science, up to 2025"
+  source: "Wang, Salman & Duraipandi (2026), Journal of Emerging Applied AI 2(3)"
+  where: "Section 3.2, Figure 4A"
+  doi: "10.65563/jeaai.v2i3.107"
+- id: "zhao2026"
+  rank: 6
+  tied: false
+  he: { field: "בינה מלאכותית בבריאות הנפש, עשור שלם" }
+  en: { field: "AI in mental health, a full decade" }
+  papers: 20
+  docs: 9623
+  data: "Web of Science + Scopus, 2016–2025"
+  source: "Zhao, Wen & Yu (2026), Australian Journal of Psychology 78(1)"
+  where: "Table 1"
+  doi: "10.1080/00049530.2026.2710168"
+- id: "tian2026"
+  rank: 7
+  tied: false
+  he: { field: "בינה מלאכותית יוצרת ברפואה ובבריאות" }
+  en: { field: "Generative AI in healthcare" }
+  papers: 10
+  docs: 1987
+  data: "Web of Science, up to 2024"
+  source: "Tian et al. (2026), International Journal of Surgery 112(3)"
+  where: "Table 4"
+  doi: "10.1097/JS9.0000000000004041"
+- id: "wangc2025"
+  rank: 8
+  tied: true
+  he: { field: "תוכן שנוצר בבינה מלאכותית ברפואה" }
+  en: { field: "AI-generated content in healthcare" }
+  papers: 14
+  docs: 3411
+  data: "Web of Science, 2022–2024"
+  source: "Wang et al. (2025), Journal of Health, Population and Nutrition 44"
+  where: "Table 3"
+  doi: "10.1186/s41043-025-00947-7"
+- id: "nan2025"
+  rank: 8
+  tied: true
+  he: { field: "מחקר ChatGPT, בכל התחומים" }
+  en: { field: "ChatGPT research, all fields" }
+  papers: 7
+  docs: 2465
+  data: "Web of Science, up to 03.2024"
+  source: "Nan et al. (2025), Information 16(1)"
+  where: "Table 2"
+  doi: "10.3390/info16010038"

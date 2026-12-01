@@ -1,0 +1,154 @@
+---
+// One song: cover with a vinyl that slides out and spins while playing, play button, scrubber,
+// and a live frequency visualizer (Web Audio). Only one song plays at a time.
+import { t, type Lang } from '../i18n';
+import { fmtDate } from '../data';
+
+interface Props {
+  lang: Lang;
+  song: { id: string; data: { date: string; he: { title: string; summary: string }; en: { title: string; summary: string }; audio?: string; video?: string; link?: string; cover?: string; credit?: string } };
+}
+const { lang, song } = Astro.props;
+const s = t[lang];
+const d = song.data;
+---
+
+<article class="song" data-song>
+  <div class="song__art">
+    <span class="song__vinyl" aria-hidden="true"><i></i></span>
+    {d.cover ? <img class="song__cover" src={d.cover} alt="" width="640" height="800" loading="lazy" /> : (
+      <span class="song__cover song__cover--blank" aria-hidden="true"><b dir="auto">{d[lang].title}</b><i>{d.date.slice(0, 4)}</i></span>
+    )}
+  </div>
+  <div class="song__body">
+    <span class="song__date">{fmtDate(d.date)}{d.credit && <> · {s.madeWith} {d.credit}</>}</span>
+    <h3 class="song__title">{d[lang].title}</h3>
+    <p class="song__sum">{d[lang].summary}</p>
+    {d.audio && (
+      <div class="player">
+        <audio preload="metadata" src={d.audio}></audio>
+        <button class="player__btn" type="button" aria-label={`${s.play}: ${d[lang].title}`} data-play={s.play} data-pause={s.pause}>
+          <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor" /></svg>
+          <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z" fill="currentColor" /></svg>
+        </button>
+        <div class="player__main">
+          <canvas class="player__viz" aria-hidden="true"></canvas>
+          <input class="player__seek" type="range" min="0" max="1000" value="0" step="1" aria-label={d[lang].title} dir="ltr" />
+          <span class="player__time" dir="ltr">0:00</span>
+        </div>
+      </div>
+    )}
+    {(d.video || d.link) && (
+      <p class="song__links">
+        {d.video && <a class="btn" href={d.video} target="_blank" rel="noopener">{s.watch} ↗</a>}
+        {d.link && !d.video && <a class="btn" href={d.link} target="_blank" rel="noopener">{s.open} ↗</a>}
+      </p>
+    )}
+  </div>
+</article>
+
+<script>
+  const songs = [...document.querySelectorAll<HTMLElement>('[data-song]')];
+  const fmt = (x: number) => (Number.isFinite(x) ? `${Math.floor(x / 60)}:${String(Math.floor(x % 60)).padStart(2, '0')}` : '0:00');
+  let ctx: AudioContext | null = null;
+  const BARS = 48;
+
+  for (const card of songs) {
+    const audio = card.querySelector('audio');
+    if (!audio) continue;
+    const btn = card.querySelector<HTMLButtonElement>('.player__btn')!;
+    const seek = card.querySelector<HTMLInputElement>('.player__seek')!;
+    const time = card.querySelector<HTMLElement>('.player__time')!;
+    const canvas = card.querySelector<HTMLCanvasElement>('.player__viz')!;
+    const g = canvas.getContext('2d')!;
+    let analyser: AnalyserNode | null = null;
+    let data: Uint8Array<ArrayBuffer> | null = null;
+    let raf = 0;
+    let dragging = false;
+
+    function size() {
+      const r = canvas.getBoundingClientRect();
+      const dpr = Math.min(2, devicePixelRatio || 1);
+      canvas.width = Math.max(1, Math.round(r.width * dpr));
+      canvas.height = Math.max(1, Math.round(r.height * dpr));
+      g.setTransform(dpr, 0, 0, dpr, 0, 0);
+      draw(0);
+    }
+
+    // Bars left to right; played part in clay, the rest in green. Idle = a calm sine.
+    function draw(now: number) {
+      const w = canvas.clientWidth, h = canvas.clientHeight;
+      g.clearRect(0, 0, w, h);
+      const progress = audio!.duration ? audio!.currentTime / audio!.duration : 0;
+      if (analyser && data && !audio!.paused) {
+        analyser.getByteFrequencyData(data);
+        // the background ridgelines (latent.ts) jump with the music
+        let sum = 0;
+        for (let k = 0; k < 48; k++) sum += data[k];
+        dispatchEvent(new CustomEvent('latent:audio', { detail: sum / (48 * 255) }));
+      }
+      const gap = 3, bw = (w - gap * (BARS - 1)) / BARS;
+      for (let i = 0; i < BARS; i++) {
+        let v: number;
+        if (data && !audio!.paused) {
+          // frequency bins are log-spaced across the bars so the highs are not all empty
+          const bin = Math.min(data.length - 1, Math.floor(Math.pow(i / BARS, 1.7) * data.length * 0.75));
+          v = data[bin] / 255;
+        } else {
+          v = 0.18 + 0.1 * Math.sin(i * 0.55 + now * 0.002);
+        }
+        const bh = Math.max(3, v * h);
+        g.fillStyle = i / BARS <= progress ? '#b5714f' : 'rgba(29,61,50,0.55)';
+        g.beginPath();
+        g.roundRect(i * (bw + gap), (h - bh) / 2, bw, bh, bw / 2);
+        g.fill();
+      }
+    }
+
+    function loop(now: number) {
+      draw(now);
+      if (!dragging && audio!.duration) seek.value = String(Math.round((audio!.currentTime / audio!.duration) * 1000));
+      time.textContent = `${fmt(audio!.currentTime)} / ${fmt(audio!.duration)}`;
+      raf = requestAnimationFrame(loop);
+    }
+
+    btn.addEventListener('click', async () => {
+      if (audio.paused) {
+        for (const other of document.querySelectorAll('audio')) if (other !== audio) other.pause();
+        if (!ctx) ctx = new AudioContext();
+        if (!analyser) {
+          analyser = ctx.createAnalyser();
+          analyser.fftSize = 512;
+          analyser.smoothingTimeConstant = 0.78;
+          data = new Uint8Array(analyser.frequencyBinCount);
+          ctx.createMediaElementSource(audio).connect(analyser).connect(ctx.destination);
+        }
+        await ctx.resume();
+        await audio.play();
+      } else {
+        audio.pause();
+      }
+    });
+    audio.addEventListener('play', () => {
+      card.classList.add('is-playing');
+      btn.setAttribute('aria-label', btn.dataset.pause!);
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(loop);
+    });
+    audio.addEventListener('pause', () => {
+      card.classList.remove('is-playing');
+      dispatchEvent(new CustomEvent('latent:audio', { detail: 0 }));
+      btn.setAttribute('aria-label', btn.dataset.play!);
+      cancelAnimationFrame(raf);
+      draw(0);
+    });
+    audio.addEventListener('loadedmetadata', () => { time.textContent = `0:00 / ${fmt(audio.duration)}`; });
+    seek.addEventListener('input', () => {
+      dragging = true;
+      if (audio.duration) audio.currentTime = (Number(seek.value) / 1000) * audio.duration;
+      draw(0);
+    });
+    seek.addEventListener('change', () => { dragging = false; });
+    new ResizeObserver(size).observe(canvas);
+  }
+</script>

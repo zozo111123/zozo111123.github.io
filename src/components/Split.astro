@@ -1,0 +1,12 @@
+---
+// Renders text as letters that rise one by one (CSS .ch animation). Screen readers get the plain text.
+interface Props {
+  text: string;
+  base?: number; // delay before the first letter, ms
+  class?: string;
+}
+const { text, base = 0, class: cls = '' } = Astro.props;
+const chars = [...text];
+---
+
+<span class={`split ${cls}`} style={`--base:${base}ms`}><span class="sr">{text}</span><span aria-hidden="true">{chars.map((c, i) => (c === ' ' ? ' ' : <span class="ch" style={`--i:${i}`}>{c}</span>))}</span></span>

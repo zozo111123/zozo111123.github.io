@@ -1,0 +1,273 @@
+---
+import Base from '../../layouts/Base.astro';
+import Split from '../Split.astro';
+import Star from '../Star.astro';
+import Marquee from '../Marquee.astro';
+import MediaCard from '../MediaCard.astro';
+import PubItem from '../PubItem.astro';
+import SongCard from '../SongCard.astro';
+import Rankings from '../Rankings.astro';
+import PaperNet from '../PaperNet.astro';
+import Metrics from '../Metrics.astro';
+import NameMark from '../NameMark.astro';
+import VideoTheater from '../VideoTheater.astro';
+import { t, profile, href, marked, type Lang } from '../../i18n';
+import { getPublications, getLectures, getProjects, getMedia, getSongs, places, fmtDate } from '../../data';
+import { getCollection } from 'astro:content';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t[lang];
+const arrow = lang === 'he' ? '←' : '→';
+
+const pubs = await getPublications();
+const talks = await getLectures();
+const projects = await getProjects();
+const media = await getMedia();
+const songs = await getSongs();
+const allPubs = await getCollection('publications');
+const pubById = new Map(allPubs.map((p) => [p.id, p]));
+
+const published = pubs.filter((p) => p.data.type === 'journal');
+const bigTalks = talks.filter((x) => x.data.role !== 'talk');
+// "This past year" strip: papers from the newest publication year and media items from the last 12 months, interleaved.
+const latestYear = Math.max(...published.map((p) => p.data.year));
+const recentPapers = published.filter((p) => p.data.year === latestYear);
+const now = new Date();
+const cutoff = `${now.getFullYear() - 1}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+const recentMedia = media.filter((m) => m.data.date.length >= 7 && m.data.date >= cutoff);
+const kindLabel = (k: string) => (s.kinds as Record<string, string>)[k] ?? k;
+const paperItems = recentPapers.map((p) => `${s.paperLabel} · ${p.data.title}`);
+const mediaItems = recentMedia.map((m) => `${kindLabel(m.data.kind)} · ${m.data.title}`);
+const recentItems = Array.from({ length: Math.max(paperItems.length, mediaItems.length) }, (_, i) => [paperItems[i], mediaItems[i]]).flat().filter((x): x is string => !!x);
+const firstSentence = (x: string) => {
+  const i = x.indexOf('. ');
+  return i === -1 ? x : x.slice(0, i + 1);
+};
+const kindsPresent = [...new Set(media.map((m) => m.data.kind))].map((k) => (s.kinds as Record<string, string>)[k]);
+// the dot sculpture shown behind each research line (a paper of that line; see src/art/scenes)
+const emblem: Record<string, string> = { emotion: 'j11', clinical: 'j33', 'artificial-third': 'j16', simulators: 'j76', dafni: 'j77', agents: 'j79' };
+const roleChip = { keynote: 'chip chip--clay', plenary: 'chip chip--camel', invited: 'chip', talk: 'chip', workshop: 'chip' } as const;
+---
+
+<Base lang={lang} page="">
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="top" data-shape="portrait" data-shape-el=".portrait">
+    <div class="wrap hero__grid" data-reveal>
+      <div>
+        <span class="hero__kicker"><i></i>{s.heroKicker}</span>
+        <h1 class="hero__name hero__name--dots">
+          <span class="sr">{s.name}</span>
+          <span class="hero__title" aria-hidden="true">{s.title}</span>
+          <canvas class="namedots" data-text={`${s.firstName}|${s.lastName}`} aria-hidden="true"></canvas>
+        </h1>
+        <p class="hero__tag">
+          {marked(s.taglineMarked).map((p) => (p.mark ? <span class="mark">{p.text}</span> : p.text))}
+        </p>
+        <p class="hero__intro" data-stream>{s.intro[0]}</p>
+        <div class="actions">
+          <a class="btn btn--solid" href={href(lang, 'research/')} data-magnetic>{s.nav.research} <span class="arr" aria-hidden="true">{arrow}</span></a>
+          <a class="btn" href={href(lang, 'publications/')} data-magnetic>{s.allPubs} <span class="arr" aria-hidden="true">{arrow}</span></a>
+          <a class="btn" href={href(lang, 'media/')} data-magnetic>{s.nav.media} <span class="arr" aria-hidden="true">{arrow}</span></a>
+        </div>
+      </div>
+
+      <div class="portrait" data-shape-hover="halo" data-cursor>
+        <div class="blob">
+          <img src={profile.portrait} alt={s.name} width="1100" height="1035" />
+        </div>
+        <div class="orbit" aria-hidden="true">
+          <svg viewBox="0 0 200 200" direction="ltr">
+            <defs><path id="orbit-path" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0" /></defs>
+            <circle class="orbit__bg" cx="100" cy="100" r="99" />
+            <text direction="ltr"><textPath href="#orbit-path">{s.badge}</textPath></text>
+          </svg>
+          <Star class="star" />
+        </div>
+        <span class="note" aria-hidden="true">
+          {s.meNote}
+          <svg viewBox="0 0 80 60"><path d="M76 8 C 60 2, 42 8, 32 24 S 16 46, 8 52 M8 52 L 9 39 M8 52 L 21 50" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </span>
+        <p class="portrait__hint">{s.dotsHint}</p>
+      </div>
+    </div>
+    <div class="hero__scroll" aria-hidden="true">{s.scroll}<span></span></div>
+  </section>
+
+  <Marquee items={recentItems} label={s.lastYearLabel} variant="marquee--tilt" speed={recentItems.length * 7} />
+
+  <!-- ============ STATS ============ -->
+  <section class="sec" style="padding-bottom:0">
+    <div class="wrap">
+      <div class="stats" data-reveal>
+        <div class="stat"><b data-count={published.length}>{published.length}</b><span>{s.stats.pubs}</span></div>
+        <div class="stat"><b data-count={recentPapers.length}>{recentPapers.length}</b><span>{s.stats.recent.replace('{y}', String(latestYear))}</span></div>
+        <div class="stat"><b data-count={media.length}>{media.length}</b><span>{s.stats.media}</span></div>
+        <div class="stat"><b data-count={profile.community}>{profile.community.toLocaleString('en-US')}</b><span>{s.stats.community}</span></div>
+      </div>
+    </div>
+  </section>
+
+  <Metrics lang={lang} />
+
+  <PaperNet lang={lang} />
+
+  <Rankings lang={lang} />
+
+  <!-- ============ ABOUT ============ -->
+  <section class="sec" data-shape="rest" data-shape-at="center" data-shape-size="1.7">
+    <div class="wrap about">
+      <div class="collage">
+        <figure class="polaroid polaroid--a" data-tilt="10">
+          <span class="tape" aria-hidden="true"></span>
+          <img src={profile.studio} alt={s.name} width="512" height="512" loading="lazy" />
+          <figcaption>{s.studioNote}</figcaption>
+        </figure>
+        <figure class="polaroid polaroid--b" data-tilt="10">
+          <img src={profile.avatar} alt={s.avatarNote} width="800" height="900" loading="lazy" />
+          <figcaption>{s.avatarNote}<br /><span class="shirt">{s.avatarShirt}</span></figcaption>
+        </figure>
+      </div>
+      <div class="bio" data-reveal>
+        <span class="kicker">{s.bioTitle}</span>
+        <h2 class="sec__title" style="color:var(--green);margin-bottom:28px">{s.bioTitle}</h2>
+        <p>{s.intro[1]}</p>
+        {s.bio.map((para) => <p>{para}</p>)}
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RESEARCH ============ -->
+  <section class="sec chapters">
+    <div class="wrap">
+      <div class="sec__head" data-reveal>
+        <div>
+          <span class="kicker">{s.areasKicker}</span>
+          <h2 class="sec__title">{s.areasTitle}</h2>
+        </div>
+        <a class="link-arrow" href={href(lang, 'research/')}>{s.nav.research} <span class="arr" aria-hidden="true">{arrow}</span></a>
+      </div>
+    </div>
+    {projects.map((p, i) => (
+      <article class="chapter" data-shape={emblem[p.id] ? `art:${emblem[p.id]}` : 'rest'} data-shape-at={i % 2 ? 'start' : 'end'} data-shape-size="1">
+        <div class="wrap">
+          <a class="chapter__box" href={href(lang, 'research/') + '#' + p.id} data-reveal>
+            <span class="chapter__num" dir="ltr">{String(i + 1).padStart(2, '0')} / {String(projects.length).padStart(2, '0')}</span>
+            <h3>{p.data[lang].title}</h3>
+            <p>{p.data[lang].summary}</p>
+            <ul class="stack__papers ltr">
+              {p.data.pubs.slice(0, 3).map((id) => <li>{pubById.get(id)!.data.title}</li>)}
+            </ul>
+            <p class="stack__more-papers">{s.morePapersShort}</p>
+            <span class="link-arrow">{s.relatedPapers} <span class="arr" aria-hidden="true">{arrow}</span></span>
+          </a>
+        </div>
+      </article>
+    ))}
+  </section>
+
+  <!-- ============ LATEST PUBLICATIONS ============ -->
+  <section class="sec" data-shape="galaxy" data-shape-at="end" data-shape-size="0.9">
+    <div class="wrap">
+      <div class="sec__head" data-reveal>
+        <div>
+          <span class="kicker">{pubs.length} · {s.pubsTitle}</span>
+          <h2 class="sec__title" style="color:var(--green)">{s.galleryTitle}</h2>
+        </div>
+        <a class="link-arrow" href={href(lang, 'publications/')}>{s.allPubs} <span class="arr" aria-hidden="true">{arrow}</span></a>
+      </div>
+      <ul class="plist plist--gallery">
+        {pubs.map((p, i) => <PubItem lang={lang} pub={p} num={pubs.length - i} />)}
+      </ul>
+    </div>
+  </section>
+
+  <VideoTheater lang={lang} />
+
+  <!-- ============ MEDIA ============ -->
+  {media.length > 0 && (
+    <section class="band band--camel sec" data-shape="rings" data-shape-at="start" data-shape-size="0.95">
+      <div class="wrap">
+        <div class="sec__head" data-reveal>
+          <div>
+            <span class="kicker" style="color:var(--green)">{media.length} · {kindsPresent.join(' · ')}</span>
+            <h2 class="sec__title" style="color:var(--green)">{s.mediaTitle}</h2>
+          </div>
+          <a class="link-arrow" style="color:var(--green)" href={href(lang, 'media/')}>{s.allMedia} <span class="arr" aria-hidden="true">{arrow}</span></a>
+        </div>
+        <div class="grid-cards">
+          {media.slice(0, 6).map((m, i) => <div data-reveal={i % 3}><MediaCard lang={lang} item={m} /></div>)}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- ============ SONGS ============ -->
+  {songs.length > 0 && (
+    <section class="sec" data-shape="wave" data-shape-at="center" data-shape-size="1.25">
+      <div class="wrap">
+        <div class="sec__head" data-reveal>
+          <div>
+            <span class="kicker">{s.songsKicker}</span>
+            <h2 class="sec__title" style="color:var(--green)">{s.songsTitle}</h2>
+          </div>
+          <a class="link-arrow" href={href(lang, 'songs/')}>{s.allSongs} <span class="arr" aria-hidden="true">{arrow}</span></a>
+        </div>
+        <div class="songs" data-reveal>{songs.slice(0, 1).map((song) => <SongCard lang={lang} song={song} />)}</div>
+      </div>
+    </section>
+  )}
+
+  <!-- ============ TALKS ============ -->
+  <section class="band" data-shape="globe" data-shape-at="start" data-shape-size="0.78">
+    <Marquee items={places(talks)} label={s.placesLabel} variant="marquee--outline marquee--rev" speed={80} />
+    <div class="wrap sec">
+      <div class="sec__head" data-reveal>
+        <div>
+          <span class="kicker">{s.lecturesTitle}</span>
+          <h2 class="sec__title">{s.recentTalks}</h2>
+        </div>
+        <a class="link-arrow" href={href(lang, 'lectures/')}>{s.allTalks} <span class="arr" aria-hidden="true">{arrow}</span></a>
+      </div>
+      <figure class="polaroid talkshot" data-tilt="8" data-reveal="1">
+        <span class="tape" aria-hidden="true"></span>
+        <img class="dif" src={profile.talkPhoto} alt={s.talkNote} width="1505" height="1003" loading="lazy" />
+        <figcaption>{s.talkNote}</figcaption>
+      </figure>
+      <ul class="rows">
+        {bigTalks.slice(0, 5).map((x, i) => (
+          <li data-reveal={i % 3}>
+            <div class="row-link">
+              <span class="row-link__year">{fmtDate(x.data.date)}</span>
+              <span class="row-link__title ltr">{x.data.title}<span class="row-link__sub">{x.data.event} · {x.data.location}</span></span>
+              <span class={roleChip[x.data.role]}>{s.roles[x.data.role]}</span>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ AWARDS ============ -->
+  <section class="sec" data-shape="rest" data-shape-at="center" data-shape-size="1.7">
+    <div class="wrap">
+      <div class="sec__head" data-reveal>
+        <div>
+          <span class="kicker">{s.awardsTitle}</span>
+          <h2 class="sec__title" style="color:var(--green)">{s.awardsTitle}</h2>
+        </div>
+      </div>
+      <div class="grid-cards">
+        {s.awards.map(([year, text], i) => (
+          <div data-reveal={i}>
+            <div class="bcard award bcard--hover" data-tilt="8">
+              <b>{year}</b>
+              <p>{text}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+</Base>

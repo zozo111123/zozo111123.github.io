@@ -1,0 +1,86 @@
+---
+// A small cinema: one big screen and a programme beside it. Items come from content/media.yaml
+// (every YouTube link) and from content/videos.yaml (public Facebook videos, optional).
+// Nothing loads from YouTube or Facebook until the visitor presses play.
+import { t, href, type Lang } from '../i18n';
+import { getMedia, fmtDate } from '../data';
+import { getCollection } from 'astro:content';
+
+interface Props { lang: Lang; max?: number }
+const { lang, max = 9 } = Astro.props;
+const s = t[lang];
+const he = lang === 'he';
+const T = he ? { kicker: 'וידאו', title: 'לראות ולשמוע', play: 'ניגון', all: 'לכל הכתבות והסרטונים' } : { kicker: 'Video', title: 'Watch and listen', play: 'Play', all: 'All media' };
+
+const media = await getMedia();
+const yt = media.flatMap((m) => {
+  const id = m.data.url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([\w-]{11})/)?.[1];
+  return id ? [{ date: m.data.date, title: m.data.title, by: m.data.outlet.replace(/\s*·\s*YouTube$/, ''), kind: m.data.kind, embed: `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`, thumb: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`, tall: false }] : [];
+});
+const fb = (await getCollection('videos')).map((v) => ({ date: v.data.date, title: v.data[lang].title, by: 'Facebook', kind: v.data.kind, embed: `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(v.data.url)}&show_text=false&autoplay=true`, thumb: v.data.thumb ?? '', tall: v.data.tall }));
+const items = [...yt, ...fb].sort((a, b) => b.date.localeCompare(a.date)).slice(0, max);
+const kind = (k: string) => (s.kinds as Record<string, string>)[k] ?? k;
+---
+
+{items.length > 0 && (
+  <section class="sec vt" data-shape="rings" data-shape-at="start" data-shape-size="0.9">
+    <div class="wrap">
+      <div class="sec__head" data-reveal>
+        <div>
+          <span class="kicker">{T.kicker} · {yt.length + fb.length}</span>
+          <h2 class="sec__title" style="color:var(--green)">{T.title}</h2>
+        </div>
+        <a class="link-arrow" href={href(lang, 'media/')}>{T.all} <span class="arr" aria-hidden="true">{he ? '←' : '→'}</span></a>
+      </div>
+      <div class="vt__grid" data-reveal="1">
+        <div class="vt__main">
+          <div class="vt__screen" data-embed={items[0].embed}>
+            {items[0].thumb && <img src={items[0].thumb} alt="" loading="lazy" />}
+            <button class="vt__play" type="button" aria-label={`${T.play}: ${items[0].title}`}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor" /></svg></button>
+          </div>
+          <p class="vt__meta" dir="auto">{kind(items[0].kind)} · {items[0].by} · {fmtDate(items[0].date)}</p>
+          <h3 class="vt__title" dir="auto">{items[0].title}</h3>
+        </div>
+        <ol class="vt__list">
+          {items.map((v, i) => (
+            <li>
+              <button class="vt__item" type="button" aria-pressed={i === 0 ? 'true' : 'false'} data-embed={v.embed} data-thumb={v.thumb} data-title={v.title} data-meta={`${kind(v.kind)} · ${v.by} · ${fmtDate(v.date)}`}>
+                <span class="vt__n" dir="ltr">{String(i + 1).padStart(2, '0')}</span>
+                <span class="vt__thumb">{v.thumb && <img src={v.thumb} alt="" loading="lazy" />}</span>
+                <span class="vt__text"><b dir="auto">{v.title}</b><small dir="auto">{kind(v.kind)} · {fmtDate(v.date)}</small></span>
+              </button>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+)}
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('.vt')) {
+    const screen = root.querySelector<HTMLElement>('.vt__screen')!;
+    const title = root.querySelector<HTMLElement>('.vt__title')!, meta = root.querySelector<HTMLElement>('.vt__meta')!;
+    const items = [...root.querySelectorAll<HTMLButtonElement>('.vt__item')];
+    const start = () => {
+      const f = document.createElement('iframe');
+      f.src = screen.dataset.embed!;
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.allowFullscreen = true;
+      f.title = title.textContent ?? '';
+      screen.replaceChildren(f);
+      screen.classList.add('is-live');
+    };
+    screen.addEventListener('click', () => { if (!screen.classList.contains('is-live')) start(); });
+    for (const b of items) {
+      b.addEventListener('click', () => {
+        for (const o of items) o.setAttribute('aria-pressed', String(o === b));
+        screen.dataset.embed = b.dataset.embed!;
+        title.textContent = b.dataset.title!;
+        meta.textContent = b.dataset.meta!;
+        start(); // choosing from the programme plays it straight away
+        if (matchMedia('(max-width: 900px)').matches) screen.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+    }
+  }
+</script>

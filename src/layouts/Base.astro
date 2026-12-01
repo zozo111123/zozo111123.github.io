@@ -1,0 +1,132 @@
+---
+import '../styles/global.css';
+import { t, profile, href, type Lang } from '../i18n';
+import NameMark from '../components/NameMark.astro';
+
+interface Props {
+  lang: Lang;
+  page: string; // '' | 'research/' | 'publications/' | 'lectures/' | 'media/' | 'songs/' | 'skills/'
+  title?: string;
+  description?: string;
+}
+
+const { lang, page, title, description } = Astro.props;
+const s = t[lang];
+const other: Lang = lang === 'he' ? 'en' : 'he';
+const fullTitle = title ? `${title} | ${s.name}` : `${s.name}`;
+const desc = description ?? s.tagline;
+const navItems = [
+  ['', s.nav.home],
+  ['research/', s.nav.research],
+  ['publications/', s.nav.publications],
+  ['lectures/', s.nav.lectures],
+  ['media/', s.nav.media],
+  ['songs/', s.nav.songs],
+  ['skills/', s.nav.skills],
+] as const;
+const canonical = new URL(href(lang, page), Astro.site);
+const ogImage = new URL(profile.portrait, Astro.site);
+const footerLinks = [
+  ...(profile.email ? [[`mailto:${profile.email}`, 'Email']] : []),
+  [profile.scholar, 'Google Scholar'],
+  [profile.orcid, 'ORCID'],
+  [profile.linkedin, 'LinkedIn'],
+  [profile.github, 'GitHub'],
+];
+const bigName = `${s.firstName} ${s.lastName}`;
+---
+
+<!doctype html>
+<html lang={lang} dir={s.dir}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={desc} />
+    <meta name="theme-color" content="#1d3d32" />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="he" href={new URL(href('he', page), Astro.site)} />
+    <link rel="alternate" hreflang="en" href={new URL(href('en', page), Astro.site)} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- One stylesheet per family group, so one failing family never takes the others down -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Karantina:wght@400;700&family=Suez+One&family=Rubik:ital,wght@0,300..900;1,300..900&family=JetBrains+Mono:wght@400;600;700&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400..900&display=swap" />
+  </head>
+  <body>
+    <canvas id="latent" aria-hidden="true"></canvas>
+    <div class="progress" aria-hidden="true"></div>
+    <div class="hud" dir="ltr">
+      <span class="hud__item" aria-hidden="true"><i>latent</i><b id="hud-shape">noise</b></span>
+      <span class="hud__item" aria-hidden="true"><i>ctx</i><b id="hud-ctx">0%</b></span>
+      <button class="hud__item hud__temp" id="hud-temp" type="button" title={s.tempHint} aria-label={s.tempHint}><i>temp</i><b>0.7</b></button>
+    </div>
+
+    <header class="hdr">
+      <div class="wrap hdr__in">
+        <a class="logo" href={href(lang, '')} aria-label={s.name}>
+          <span class="logo__dot" aria-hidden="true"></span>
+          <span class="logo__name">{s.name}</span>
+        </a>
+        <nav class="nav" aria-label="Main">
+          {navItems.map(([p, label]) => (
+            <a href={href(lang, p)} aria-current={p === page ? 'page' : undefined} data-scramble>{label}</a>
+          ))}
+        </nav>
+        <a class="pill" href={href(other, page)} hreflang={other} lang={other} data-magnetic>{s.switchLang}</a>
+        <button class="pill burger" type="button" aria-expanded="false" aria-controls="menu">{s.menu} ☰</button>
+      </div>
+    </header>
+
+    <div class="menu" id="menu" aria-hidden="true">
+      <button class="pill menu__close" type="button">{s.close} ✕</button>
+      <nav aria-label="Mobile">
+        {navItems.map(([p, label], i) => (
+          <a class="menu__link" style={`--i:${i}`} href={href(lang, p)} aria-current={p === page ? 'page' : undefined}>{label}</a>
+        ))}
+      </nav>
+      <a class="pill" style="border-color:var(--cream);color:var(--cream);align-self:flex-start;margin-top:28px" href={href(other, page)} hreflang={other} lang={other}>{s.switchLang}</a>
+    </div>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="ftr" data-shape="star" data-shape-at="end" data-shape-size="0.72">
+      <div class="wrap">
+        <span class="ftr__note" aria-hidden="true">{s.avatarShirt} ✺</span>
+        <span class="kicker" style="color:var(--camel-2)">{s.contact}</span>
+        <p class="ftr__tag" data-reveal>{s.footerBig}</p>
+        <div class="ftr__links" data-reveal="1">
+          {footerLinks.map(([u, label]) => (
+            <a class="btn btn--light" href={u} data-magnetic>{label} <span class="arr" aria-hidden="true">↗</span></a>
+          ))}
+        </div>
+        {lang === 'he' ? (
+          <div class="ftr__mark" aria-hidden="true"><NameMark layout="line" label={s.name} /></div>
+        ) : (
+          <div class="ftr__big" aria-hidden="true">
+            {[...bigName].map((c) => (c === ' ' ? ' ' : <span class="ch">{c}</span>))}
+          </div>
+        )}
+        <div class="ftr__bottom">
+          <span>© {new Date().getFullYear()} {s.name} · {s.footer}</span>
+          <a href="#top" style="text-decoration:none" onclick="scrollTo({top:0,behavior:'smooth'});return false;">↑ TOP</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      import '../scripts/motion.ts';
+    </script>
+  </body>
+</html>
